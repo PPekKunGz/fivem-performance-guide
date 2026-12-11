@@ -9,6 +9,8 @@ if not exist "%CSC%" (
   exit /b 1
 )
 if not exist dist mkdir dist
+set RES=
+if exist fonts (for %%F in (fonts\*.ttf) do call set "RES=%%RES%% /resource:%%F,PCoreLock.fonts.%%~nxF")
 "%CSC%" /nologo /target:winexe /platform:x64 /optimize+ /codepage:65001 /out:dist\PCoreLock.exe ^
   /win32icon:app.ico /win32manifest:app.manifest ^
   /r:System.dll /r:System.Core.dll /r:System.Drawing.dll /r:System.Windows.Forms.dll /r:System.Management.dll ^
