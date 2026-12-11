@@ -42,19 +42,22 @@ README.md              ← หน้านี้
 BENCHMARK.md           ← รายงานผลวัดแบบละเอียด + สเปคเครื่อง + วิธีวัด
 docs/
   GUIDE.md             ← คู่มือทำตามทีละขั้น (วินิจฉัย → ปรับ → วัดซ้ำ)
-  index.html           ← หน้าเว็บ benchmark แบบโต้ตอบ (ไม่ต้องใช้ไลบรารี/อินเทอร์เน็ต)
+  index.html           ← หน้าเว็บ benchmark (เมนูหมวดหมู่ด้านบน, แท็บกราฟ, hover ดูค่า, ธีมสว่าง/มืด)
+  assets/site.css      ← CSS ที่คอมไพล์จาก Tailwind (คอมมิตไว้ให้เปิดดูได้ทันที)
   charts/*.svg         ← กราฟทั้งหมด (รองรับโหมดมืด)
   images/              ← ภาพ BIOS ก่อน/หลัง
 data/
   benchmark.json       ← ตัวเลขสรุปทั้งหมด
   *.csv                ← FPS/CPU รายนาที (เปิดใน Excel/Sheets ได้)
 tools/
-  build-charts.js      ← สร้างกราฟและหน้าเว็บจาก data/ (node ล้วน ไม่มี dependency)
+  build-charts.js      ← สร้างกราฟ SVG จาก data/ แล้วเรียก build-page.js สร้างหน้าเว็บ
+  build-page.js        ← เทมเพลตหน้าเว็บ (Tailwind)
+  site.css             ← ต้นทาง Tailwind + ตัวแปรสีธีมสว่าง/มืด
   pcore-lock/          ← สคริปต์ล็อก FiveM ให้ใช้ P-core (เวอร์ชันทดลอง)
   measure/             ← สคริปต์อ่านอุณหภูมิ/ไฟ CPU จาก HWiNFO
 ```
 
-สร้างกราฟและหน้าเว็บใหม่: `node tools/build-charts.js` (ต้องมี Node 18+)
+สร้างกราฟและหน้าเว็บใหม่: `npm install` แล้ว `npm run build` (Node 18+) — หน้าเว็บใช้ Tailwind CSS v4 ไฟล์ CSS ที่คอมไพล์แล้วอยู่ที่ `docs/assets/site.css` จึงเปิดดูได้เลยโดยไม่ต้อง build
 
 ## ข้อจำกัด (อ่านก่อนเชื่อตัวเลข)
 

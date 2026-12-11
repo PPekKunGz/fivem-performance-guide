@@ -1,0 +1,15 @@
+{
+  "name": "fivem-performance-guide",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Benchmark report and guide: FiveM before/after tuning (i7-14700F + RTX 5060)",
+  "scripts": {
+    "build:html": "node tools/build-charts.js",
+    "build:css": "tailwindcss -i tools/site.css -o docs/assets/site.css --minify",
+    "build": "npm run build:html && npm run build:css"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.1.0",
+    "tailwindcss": "^4.1.0"
+  }
+}

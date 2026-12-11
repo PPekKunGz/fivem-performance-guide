@@ -1,0 +1,90 @@
+@import "tailwindcss";
+@source "../docs/index.html";
+
+/* dark mode is driven by data-theme on <html>; without JS it follows the OS (see :root rules below) */
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+
+@theme inline {
+  --font-sans: "IBM Plex Sans Thai", "Leelawadee UI", "Noto Sans Thai", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+  --color-page: var(--page);
+  --color-deep: var(--deep);
+  --color-card: var(--card);
+  --color-raised: var(--raised);
+  --color-line: var(--line);
+  --color-t1: var(--t1);
+  --color-t2: var(--t2);
+  --color-t3: var(--t3);
+  --color-accent: var(--accent);
+  --color-before: var(--before);
+  --color-after: var(--after);
+  --color-good: var(--good);
+  --color-bad: var(--bad);
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Palette: "ink" ramp (night / instruments). One accent = the "after" blue, orange = "before". Both validated for CVD. */
+:root {
+  color-scheme: light;
+  --page: #f5f7fa; --deep: #eceff4; --card: #ffffff; --raised: #eceff4;
+  --t1: #111827; --t2: #4b5565; --t3: #6b7487;
+  --line: rgb(17 24 39 / 0.1);
+  --accent: #1b64be; --before: #f47230; --after: #257de0;
+  --good: #16a34a; --bad: #dc2626;
+  --surface: var(--card); --grid: #ececec; --axis: #c9c9c9;
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) {
+    color-scheme: dark;
+    --page: #0b0d14; --deep: #07080d; --card: #11141c; --raised: #1a1e28;
+    --t1: #eef0f5; --t2: #a3a9b8; --t3: #7a8296;
+    --line: rgb(238 240 245 / 0.09);
+    --accent: #338ced; --before: #e76624; --after: #338ced;
+    --good: #4cc38a; --bad: #e5484d;
+    --surface: var(--card); --grid: #232834; --axis: #3a4152;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #0b0d14; --deep: #07080d; --card: #11141c; --raised: #1a1e28;
+  --t1: #eef0f5; --t2: #a3a9b8; --t3: #7a8296;
+  --line: rgb(238 240 245 / 0.09);
+  --accent: #338ced; --before: #e76624; --after: #338ced;
+  --good: #4cc38a; --bad: #e5484d;
+  --surface: var(--card); --grid: #232834; --axis: #3a4152;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body { background: var(--page); color: var(--t1); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+  table { font-variant-numeric: tabular-nums; }
+}
+
+/* ---- chart marks (same classes the SVG generator emits) ---- */
+@layer components {
+  .viz .grid { stroke: var(--grid); stroke-width: 1; }
+  .viz .axis { stroke: var(--axis); stroke-width: 1; }
+  .viz .t1 { fill: var(--t1); } .viz .t2 { fill: var(--t2); }
+  .viz .fb { fill: var(--before); } .viz .fa { fill: var(--after); }
+  .viz .sb { stroke: var(--before); } .viz .sa { stroke: var(--after); }
+  .viz .line { fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .viz .ref { stroke: var(--t2); stroke-width: 1.5; stroke-dasharray: 6 4; fill: none; }
+  .viz .ring { stroke: var(--card); stroke-width: 2; }
+  .viz .hit { fill: transparent; }
+  .viz .hit:hover { fill: var(--t1); fill-opacity: .06; }
+  .viz text { font-family: var(--font-sans); }
+  .viz { overflow-x: auto; }
+  .viz svg { width: 100%; min-width: 620px; height: auto; display: block; } /* on phones the chart scrolls sideways instead of shrinking the text */
+  .viz svg .t2, .viz svg .t1 { font-size: 12px; }
+
+  .tab[aria-selected="true"] { background: var(--raised); color: var(--t1); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.1), inset 0 0 0 1px var(--line); }
+  .navlink[aria-current="true"] { background: var(--raised); color: var(--t1); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.1), inset 0 0 0 1px var(--line); }
+  :root:not([data-theme="dark"]) .tab[aria-selected="true"], :root:not([data-theme="dark"]) .navlink[aria-current="true"] { box-shadow: inset 0 0 0 1px var(--line); }
+  .readout { font-family: var(--font-mono); font-size: 12px; line-height: 16px; color: var(--t3); letter-spacing: 0.01em; }
+  .dot-before { background: var(--before); } .dot-after { background: var(--after); }
+  .reveal { animation: rise 420ms var(--ease-out-soft) both; }
+  @keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .reveal { animation: none; } }
+}

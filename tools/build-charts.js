@@ -21,20 +21,24 @@ const MARKS = `
 .ref{stroke:var(--t2);stroke-width:1.5;stroke-dasharray:6 4;fill:none}
 .ring{stroke:var(--surface);stroke-width:2}
 .hit{fill:transparent} .hit:hover{fill:var(--t1);fill-opacity:.06}
-text{font-family:"Segoe UI","Leelawadee UI","Noto Sans Thai","Sarabun",system-ui,-apple-system,sans-serif}`;
+text{font-family:var(--font-sans,"IBM Plex Sans Thai","Leelawadee UI","Noto Sans Thai",system-ui,sans-serif)}`;
 
 const W = 860;
+let BARE = false; // bare = no title/subtitle/background/legend inside the SVG (the web page draws those in HTML)
+const dy = () => (BARE ? 68 : 0);
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const num = (x, d = 1) => Number(x).toLocaleString('en-US', { maximumFractionDigits: d, minimumFractionDigits: 0 });
 const LBL = { before: 'ก่อน (PL1 65 W)', after: 'หลัง (PL1 125 W)' };
 
 function open(id, title, sub, h, standalone) {
+  if (BARE) return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${h}" role="img" aria-labelledby="${id}-t ${id}-d" font-size="12"><title id="${id}-t">${esc(title)}</title><desc id="${id}-d">${esc(sub)}</desc>`;
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${h}" width="${W}" height="${h}" role="img" aria-labelledby="${id}-t ${id}-d" font-size="12">
 <title id="${id}-t">${esc(title)}</title><desc id="${id}-d">${esc(sub)}</desc>
 ${standalone ? `<style>${THEME}${MARKS}</style>` : ''}<rect class="bg" width="${W}" height="${h}" rx="8"/>
 <text class="t1" x="24" y="30" font-size="16" font-weight="600">${esc(title)}</text>
 <text class="t2" x="24" y="50" font-size="12">${esc(sub)}</text>`;
 }
+function head(id, title, sub, h, standalone) { return open(id, title, sub, h, standalone) + (BARE ? '' : legend(W - 24 - 270, 62)); }
 function legend(x, y) {
   return `<g transform="translate(${x},${y})"><rect class="fb" width="12" height="12" rx="3"/><text class="t1" x="18" y="10.5">${LBL.before}</text>` +
     `<rect class="fa" x="140" width="12" height="12" rx="3"/><text class="t1" x="158" y="10.5">${LBL.after}</text></g>`;
@@ -55,10 +59,10 @@ function bar(x, y, w, h, cls, tip) {
 
 // ---------- grouped vertical bar chart ----------
 function groupedBars({ id, title, sub, groups, unit = '', yMax, fmt = v => num(v), standalone, tipFn, labelAll = true }) {
-  const h = 400, L = 64, R = 24, T = 96, Bm = 64, pw = W - L - R, ph = h - T - Bm;
+  const D0 = dy(), h = 400 - D0, L = 64, R = 24, T = 96 - D0, Bm = 64, pw = W - L - R, ph = h - T - Bm;
   const ticks = niceTicks(yMax || Math.max(...groups.flatMap(g => [g.a, g.c])) * 1.15);
   const top = ticks[ticks.length - 1], y = v => T + ph - (v / top) * ph;
-  let s = open(id, title, sub, h, standalone) + legend(W - 24 - 270, 62);
+  let s = head(id, title, sub, h, standalone);
   ticks.forEach(t => { s += `<line class="grid" x1="${L}" x2="${W - R}" y1="${y(t)}" y2="${y(t)}"/><text class="t2" x="${L - 8}" y="${y(t) + 4}" text-anchor="end">${num(t)}</text>`; });
   s += `<line class="axis" x1="${L}" x2="${W - R}" y1="${y(0)}" y2="${y(0)}"/>`;
   const gw = pw / groups.length, bw = Math.min(24, gw / 4);
@@ -77,11 +81,11 @@ function groupedBars({ id, title, sub, groups, unit = '', yMax, fmt = v => num(v
 
 // ---------- two-series line chart ----------
 function lines({ id, title, sub, sa, sc, yMax, yUnit, xLabel, standalone, fmt = v => num(v) }) {
-  const h = 380, L = 64, R = 70, T = 96, Bm = 56, pw = W - L - R, ph = h - T - Bm;
+  const D0 = dy(), h = 380 - D0, L = 64, R = 70, T = 96 - D0, Bm = 56, pw = W - L - R, ph = h - T - Bm;
   const n = Math.max(sa.length, sc.length);
   const ticks = niceTicks(yMax), top = ticks[ticks.length - 1];
   const x = i => L + (n === 1 ? 0 : (i / (n - 1)) * pw), y = v => T + ph - (v / top) * ph;
-  let s = open(id, title, sub, h, standalone) + legend(W - 24 - 270, 62);
+  let s = head(id, title, sub, h, standalone);
   ticks.forEach(t => { s += `<line class="grid" x1="${L}" x2="${W - R}" y1="${y(t)}" y2="${y(t)}"/><text class="t2" x="${L - 8}" y="${y(t) + 4}" text-anchor="end">${num(t)}</text>`; });
   s += `<line class="axis" x1="${L}" x2="${W - R}" y1="${y(0)}" y2="${y(0)}"/>`;
   const step = n > 20 ? 5 : 2;
@@ -100,10 +104,10 @@ function lines({ id, title, sub, sa, sc, yMax, yUnit, xLabel, standalone, fmt = 
 
 // ---------- histogram (frame share per frame-time bin) ----------
 function hist({ id, title, sub, standalone }) {
-  const h = 400, L = 64, R = 24, T = 96, Bm = 70, pw = W - L - R, ph = h - T - Bm;
+  const D0 = dy(), h = 400 - D0, L = 64, R = 24, T = 96 - D0, Bm = 70, pw = W - L - R, ph = h - T - Bm;
   const labs = A.histLabels, a = A.histShare, c = C.histShare;
   const ticks = niceTicks(Math.max(...a, ...c) * 1.1), top = ticks[ticks.length - 1], y = v => T + ph - (v / top) * ph;
-  let s = open(id, title, sub, h, standalone) + legend(W - 24 - 270, 62);
+  let s = head(id, title, sub, h, standalone);
   ticks.forEach(t => { s += `<line class="grid" x1="${L}" x2="${W - R}" y1="${y(t)}" y2="${y(t)}"/><text class="t2" x="${L - 8}" y="${y(t) + 4}" text-anchor="end">${num(t)}%</text>`; });
   s += `<line class="axis" x1="${L}" x2="${W - R}" y1="${y(0)}" y2="${y(0)}"/>`;
   const gw = pw / labs.length, bw = Math.min(14, gw / 2.4);
@@ -118,7 +122,7 @@ function hist({ id, title, sub, standalone }) {
 
 // ---------- 3 stacked small multiples for the 30-minute CPU log ----------
 function cpuPanels({ id, title, sub, standalone }) {
-  const m = D.hwC_perMinute, n = m.length, L = 64, R = 150, pw = W - L - R, ph = 96, gap = 52, T0 = 100;
+  const D0 = dy(), m = D.hwC_perMinute, n = m.length, L = 64, R = 150, pw = W - L - R, ph = 96, gap = 52, T0 = 100 - D0;
   const h = T0 + 3 * (ph + gap) + 10;
   const panels = [
     { name: 'อุณหภูมิ CPU Package (°C)', a: m.map(r => r.cpuTempAvg), b: m.map(r => r.cpuTempMax), max: 100, ref: [85, 'แนะนำไม่เกิน 85 °C'], names: ['เฉลี่ย', 'สูงสุด'], fmt: v => num(v, 0) },
@@ -148,7 +152,7 @@ function cpuPanels({ id, title, sub, standalone }) {
 // ---------- single-series bars (VRAM) ----------
 function vramChart({ id, title, sub, standalone }) {
   const items = [['ตอนเริ่ม\n(ตั้งค่าเดิม)', 7048 / 1024, 'เช็คครั้งแรก ตอนเกมเปิด (7,048 MiB)'], ['หลังลดกราฟิก\n+ ReShade เบา (28 นาที)', D.systemA_stats.vramMB.avg / 1024, `เฉลี่ย ${num(D.systemA_stats.vramMB.avg / 1024, 2)} GB สูงสุด ${num(D.systemA_stats.vramMB.max / 1024, 2)} GB`], ['หลังอัป BIOS\n(3 นาที)', D.systemB_stats.vramMB.avg / 1024, `เฉลี่ย ${num(D.systemB_stats.vramMB.avg / 1024, 2)} GB`]];
-  const h = 380, L = 64, R = 150, T = 100, Bm = 70, pw = W - L - R, ph = h - T - Bm, top = 8, y = v => T + ph - (v / top) * ph;
+  const D0 = dy(), h = 380 - D0, L = 64, R = 150, T = 100 - D0, Bm = 70, pw = W - L - R, ph = h - T - Bm, top = 8, y = v => T + ph - (v / top) * ph;
   let s = open(id, title, sub, h, standalone);
   [0, 2, 4, 6, 8].forEach(t => { s += `<line class="grid" x1="${L}" x2="${L + pw}" y1="${y(t)}" y2="${y(t)}"/><text class="t2" x="${L - 8}" y="${y(t) + 4}" text-anchor="end">${t}</text>`; });
   s += `<line class="axis" x1="${L}" x2="${L + pw}" y1="${y(0)}" y2="${y(0)}"/><line class="ref" x1="${L}" x2="${L + pw}" y1="${y(7.96)}" y2="${y(7.96)}"/><text class="t2" x="${L + pw + 8}" y="${y(7.96) + 4}" font-size="11">VRAM ทั้งหมด 7.96 GB</text><text class="t2" x="${L}" y="${T - 12}" font-size="11">GB ที่ใช้ทั้งการ์ด</text>`;
@@ -205,100 +209,6 @@ const outDir = path.join(ROOT, 'docs', 'charts');
 fs.mkdirSync(outDir, { recursive: true });
 CHARTS.forEach(c => fs.writeFileSync(path.join(outDir, c.id + '.svg'), c.svg(true)));
 
-// ---------- interactive page ----------
-const tbl = t => `<table><thead><tr>${t.head.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${t.rows.map(r => `<tr>${r.map(v => `<td>${esc(v)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
-const tile = (label, before, after, unit, better) => `<div class="tile"><div class="tl">${esc(label)}</div><div class="tv"><span class="b">${before}</span><span class="arrow" aria-hidden="true">→</span><span class="a">${after}</span> <small>${esc(unit)}</small></div><div class="tn">${esc(better)}</div></div>`;
-const pct = (a, c) => `${c > a ? '+' : ''}${num(((c - a) / a) * 100, 0)}%`;
-const page = `<!doctype html>
-<html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>FiveM Performance Guide — benchmark ก่อน/หลังปรับเครื่อง</title>
-<meta name="description" content="วัดผลจริงด้วย PresentMon + HWiNFO: i7-14700F + RTX 5060 บนเซิร์ฟ FiveM ขนาดใหญ่ ปรับ BIOS power limit, XMP และ P-core lock">
-<style>${THEME}${MARKS}
-:root{color-scheme:light dark}
-:root[data-theme="light"]{color-scheme:light}:root[data-theme="dark"]{color-scheme:dark}
-*{box-sizing:border-box}body{margin:0;background:var(--surface);color:var(--t1);font:15px/1.65 "Segoe UI","Leelawadee UI","Noto Sans Thai","Sarabun",system-ui,sans-serif}
-main{max-width:920px;margin:0 auto;padding:32px 20px 80px}
-header{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;flex-wrap:wrap}
-h1{font-size:28px;line-height:1.25;margin:0 0 8px}h2{font-size:20px;margin:48px 0 6px}h3{font-size:16px;margin:0 0 4px}
-p{margin:.4em 0}.muted{color:var(--t2)}
-button{font:inherit;color:var(--t1);background:transparent;border:1px solid var(--axis);border-radius:8px;padding:6px 12px;cursor:pointer}button:hover{border-color:var(--t2)}
-.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:24px 0}
-.tile{border:1px solid var(--grid);border-radius:12px;padding:14px 16px}.tl{color:var(--t2);font-size:13px}.tv{font-size:26px;font-weight:650;margin:2px 0}
-.tv .b{color:var(--t2);font-weight:500}.tv .a{color:var(--t1)}.tv small{font-size:13px;font-weight:400;color:var(--t2)}.arrow{margin:0 8px;color:var(--t2);font-weight:400}.tn{font-size:12px;color:var(--t2)}
-figure{margin:20px 0}figure svg{width:100%;height:auto;display:block;border:1px solid var(--grid);border-radius:8px}
-figcaption{color:var(--t2);font-size:13px;margin-top:6px}
-details{margin:8px 0}summary{cursor:pointer;color:var(--t2);font-size:13px}
-table{border-collapse:collapse;width:100%;font-size:13px;margin:8px 0 4px}th,td{text-align:left;padding:5px 10px;border-bottom:1px solid var(--grid)}th{color:var(--t2);font-weight:600}td:not(:first-child),th:not(:first-child){text-align:right;font-variant-numeric:tabular-nums}
-.note{border-left:3px solid var(--before);padding:8px 14px;margin:16px 0;background:color-mix(in srgb,var(--before) 8%,transparent);border-radius:0 8px 8px 0}
-code{background:color-mix(in srgb,var(--t2) 14%,transparent);padding:1px 5px;border-radius:4px;font-size:.92em}
-#tip{position:fixed;pointer-events:none;background:var(--t1);color:var(--surface);padding:6px 10px;border-radius:6px;font-size:12px;max-width:320px;display:none;z-index:9}
-a{color:var(--after)}
-.legend-dot{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px}.legend-dot.fb{background:var(--before)}.legend-dot.fa{background:var(--after)}
-</style></head><body><main>
-<header><div><h1>FiveM Performance Guide<br><span class="muted" style="font-size:18px;font-weight:500">วัดผลก่อน/หลังปรับเครื่อง — i7-14700F + RTX 5060</span></h1>
-<p class="muted">วัดจริงบนเซิร์ฟ FiveM RP ขนาดใหญ่ (~1,800 คน) ด้วย PresentMon + HWiNFO · 11–12 ธ.ค. 2026</p></div>
-<button id="theme" type="button" aria-label="สลับธีม">ธีม: อัตโนมัติ</button></header>
-
-<div class="tiles">
-${tile('FPS เฉลี่ย', num(A.avgFps, 0), num(C.avgFps, 0), 'FPS', pct(A.avgFps, C.avgFps) + ' · สูงกว่าดี')}
-${tile('1% low', num(A.low1, 0), num(C.low1, 0), 'FPS', pct(A.low1, C.low1) + ' · สูงกว่าดี')}
-${tile('Frame time p99', num(A.p99, 1), num(C.p99, 1), 'ms', pct(A.p99, C.p99) + ' · ต่ำกว่าดี')}
-${tile('ไฟ CPU', '63', num(D.hwC_stats.cpuPkgW.avg, 0), 'W', 'ติดเพดาน 65 W → PL1 125 W')}
-${tile('ความเร็ว P-core', '3.5', num(D.hwC_stats.pClkMax.avg / 1000, 1), 'GHz', 'CPU ไม่ถูกกดความเร็วแล้ว')}
-${tile('อุณหภูมิ CPU', '—', num(D.hwC_stats.cpuPkgC.avg, 0), '°C เฉลี่ย', 'สูงสุด ' + num(D.hwC_stats.cpuPkgC.max, 0) + ' °C · นิ่งตลอด 30 นาที')}
-</div>
-
-<div class="note"><strong>อ่านก่อน:</strong> "ก่อน" และ "หลัง" วัดคนละโซนและคนละช่วงเวลา (ไม่ใช่เส้นทางเดียวกัน) จึงดูทิศทางได้ชัด แต่อย่ายึดตัวเลขเป๊ะ ๆ เช่น 96 → 180 FPS ผลบนเครื่องคุณจะต่างตามเซิร์ฟ CPU และโซน ดูรายละเอียดวิธีวัดและข้อจำกัดใน <a href="../BENCHMARK.md">BENCHMARK.md</a></div>
-
-<p><span class="legend-dot fb"></span>ก่อน = BIOS 1.D0 หลังติดตั้ง ReShade เบา + ล็อก P-core + ลดกราฟิก แต่ <strong>CPU ติดเพดาน PL1 65 W</strong> &nbsp; <span class="legend-dot fa"></span>หลัง = BIOS 1.J0 + XMP + <strong>PL1 125 W</strong> (ที่เหลือเหมือนเดิม)</p>
-
-${CHARTS.map(c => `<section id="${c.id}"><h2>${esc(c.title)}</h2><figure>${c.svg(false)}<figcaption>${esc(c.caption)}</figcaption></figure><details><summary>ดูเป็นตารางข้อมูล</summary>${tbl(c.table)}</details></section>`).join('\n')}
-
-<h2>เครื่องที่ใช้ทดสอบ</h2>
-<table><tbody>
-<tr><td>CPU</td><td>Intel Core i7-14700F (8P + 12E, 28 threads)</td></tr>
-<tr><td>เมนบอร์ด</td><td>MSI PRO B760M-A WIFI DDR4 (MS-7D99)</td></tr>
-<tr><td>BIOS</td><td>ก่อน 1.D0 → หลัง 1.J0 (7D99v1J, 2 ก.ย. 2026), microcode 0x137</td></tr>
-<tr><td>แรม</td><td>2 × 16 GB Kingston DDR4-3200 CL16 (XMP Profile 1: 3200 MHz 16-20-20-39 1.35 V)</td></tr>
-<tr><td>การ์ดจอ</td><td>NVIDIA GeForce RTX 5060 8 GB (Palit Dual) · ไดรเวอร์ Windows 32.0.16.1742 (30 ก.ย. 2026)</td></tr>
-<tr><td>ดิสก์</td><td>GTA V: NVMe WD_BLACK SN770 500 GB · FiveM + cache: NVMe WD_BLACK SN850X 1 TB</td></tr>
-<tr><td>จอ</td><td>2560×1440 @ 200 Hz · Fullscreen · VSync ปิด</td></tr>
-<tr><td>ระบบปฏิบัติการ</td><td>Windows 11 Pro 26H2 (build 26300.9974) + ReviOS 11 26.10 (Playbook จาก revi.cc) — ภาระของ Windows อาจต่ำกว่าเครื่องปกติ</td></tr>
-<tr><td>เกม</td><td>FiveM beta, game build 3889 (DirectX 11), เซิร์ฟ RP ขนาดใหญ่ ~1,800/2,000 คน</td></tr>
-<tr><td>กราฟิกในเกม</td><td>ตั้งต่ำเกือบทั้งหมด: Texture/Shader/Shadow/Reflection/Water/Particles/Grass/Post FX = Normal, Soft Shadows Sharp, AO/Tessellation/DoF/Motion Blur ปิด, FXAA เปิด, MSAA ปิด, AF x16, Population Density ต่ำ</td></tr>
-<tr><td>เครื่องมือวัด</td><td>PresentMon 2.6.1 (Intel), HWiNFO 8.60, nvidia-smi, Windows performance counters</td></tr>
-</tbody></table>
-
-<h2>ปรับอะไรไปบ้าง</h2>
-<table><thead><tr><th>อย่างที่ปรับ</th><th>ก่อน</th><th>หลัง</th></tr></thead><tbody>
-<tr><td>BIOS</td><td>1.D0 (ก.ย. 2024)</td><td>1.J0 (ก.ย. 2026)</td></tr>
-<tr><td>XMP</td><td>Profile 1 (หลุดตอนอัป ต้องเปิดใหม่)</td><td>Profile 1</td></tr>
-<tr><td><strong>Long Duration Power Limit (PL1)</strong></td><td>65 W (Auto)</td><td><strong>125 W</strong></td></tr>
-<tr><td>Texture Quality</td><td>High</td><td>Normal</td></tr>
-<tr><td>ReShade</td><td>มี RadiantGI (GI หนัก)</td><td>เอา RadiantGI ออก + Performance Mode</td></tr>
-<tr><td>Affinity ของเกม</td><td>ทุกคอร์</td><td>เฉพาะ P-core (thread 0–15)</td></tr>
-<tr><td>จอเสมือน (spacedesk ฯลฯ)</td><td>เปิดอยู่</td><td>ปิด</td></tr>
-</tbody></table>
-<p class="muted" style="margin-top:32px">ข้อมูลดิบแบบสรุป: <code>data/benchmark.json</code> และไฟล์ CSV ใน <code>data/</code> · สร้างหน้านี้ใหม่ด้วย <code>node tools/build-charts.js</code></p>
-</main>
-<div id="tip" role="tooltip"></div>
-<script>
-(function(){
-  var tip=document.getElementById('tip');
-  document.addEventListener('pointermove',function(e){
-    var t=e.target.closest&&e.target.closest('[data-tip]');
-    if(!t){tip.style.display='none';return;}
-    tip.textContent=t.getAttribute('data-tip');tip.style.display='block';
-    var x=e.clientX+14,y=e.clientY+14;if(x+tip.offsetWidth>innerWidth-8)x=e.clientX-tip.offsetWidth-14;if(y+tip.offsetHeight>innerHeight-8)y=e.clientY-tip.offsetHeight-14;
-    tip.style.left=x+'px';tip.style.top=y+'px';
-  });
-  var btn=document.getElementById('theme'),modes=['auto','light','dark'],names={auto:'อัตโนมัติ',light:'สว่าง',dark:'มืด'};
-  var cur=localStorage.getItem('theme')||'auto';
-  function apply(){if(cur==='auto')document.documentElement.removeAttribute('data-theme');else document.documentElement.setAttribute('data-theme',cur);btn.textContent='ธีม: '+names[cur];}
-  btn.addEventListener('click',function(){cur=modes[(modes.indexOf(cur)+1)%3];localStorage.setItem('theme',cur);apply();});
-  apply();
-})();
-</script></body></html>`;
-fs.writeFileSync(path.join(ROOT, 'docs', 'index.html'), page);
-console.log('charts:', CHARTS.map(c => c.id).join(', '));
-console.log('wrote docs/index.html');
+// ---------- interactive page (Tailwind) ----------
+BARE = true;
+require('./build-page.js')({ D, A, B, C, CHARTS, esc, num });
