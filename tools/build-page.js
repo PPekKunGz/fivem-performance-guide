@@ -106,7 +106,7 @@ module.exports = function build({ D, A, B, C, CHARTS, esc, num }) {
   const navMobile = NAV.map(n => `<a href="#${n[0]}" data-nav="${n[0]}" class="navlink flex h-11 items-center rounded-lg px-3 text-[15px] text-t2 hover:bg-raised hover:text-t1">${esc(n[1])}</a>`).join('');
 
   const html = `<!doctype html>
-<html lang="th">
+<html lang="th" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -115,7 +115,7 @@ module.exports = function build({ D, A, B, C, CHARTS, esc, num }) {
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Thai:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css">
-<script>try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<script>try{var t=localStorage.getItem('theme');if(t==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
 <noscript><style>[role=tabpanel][hidden]{display:grid!important}</style></noscript>
 </head>
 <body class="min-h-screen text-[15px] leading-7">
@@ -280,7 +280,7 @@ module.exports = function build({ D, A, B, C, CHARTS, esc, num }) {
 
   // theme toggle
   $('#theme').addEventListener('click', function () {
-    var cur = root.getAttribute('data-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    var cur = root.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
     var next = cur === 'dark' ? 'light' : 'dark';
     root.setAttribute('data-theme', next);
     try { localStorage.setItem('theme', next); } catch (e) {}

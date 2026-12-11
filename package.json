@@ -1,8 +1,8 @@
 {
   "name": "fivem-performance-guide",
   "version": "1.0.0",
-  "private": true,
-  "description": "Benchmark report and guide: FiveM before/after tuning (i7-14700F + RTX 5060)",
+  "license": "MIT",
+  "description": "Measured before/after benchmark for FiveM on i7-14700F + RTX 5060: CPU PL1 65 W to 125 W, XMP, BIOS update and P-core lock took average FPS from 96 to 180.",
   "scripts": {
     "build:html": "node tools/build-charts.js",
     "build:css": "tailwindcss -i tools/site.css -o docs/assets/site.css --minify",
