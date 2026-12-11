@@ -120,7 +120,7 @@ $p = Get-Process | Where-Object Name -like 'FiveM_*GTAProcess'
 $p.ProcessorAffinity = [IntPtr]0xFFFF
 ```
 
-สคริปต์สำเร็จรูป (เวอร์ชันทดลอง) อยู่ที่ [`tools/pcore-lock/`](../tools/pcore-lock/)
+โปรแกรมสำเร็จรูป **PCoreLock** (ไฟล์ `.exe` เล็ก ๆ ในถาดระบบ ไม่ต้องติดตั้ง ล็อกให้อัตโนมัติตอนเปิดเกม และหา P-core เอง) อยู่ที่ [`tools/pcore-lock/`](../tools/pcore-lock/) สร้างเองด้วย `build.cmd`
 
 ผลในรายงาน: ช่วงที่คอร์หนักสุดตัน ≥90% ลดจาก 3.5% → 1.9% ของเวลา (วัดฝั่ง CPU เท่านั้น ไม่ได้วัด FPS แยก)
 

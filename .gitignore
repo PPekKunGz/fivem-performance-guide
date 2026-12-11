@@ -31,3 +31,7 @@ bios/
 node_modules/
 *.tmp
 Thumbs.db
+
+# --- build output (publish PCoreLock.exe through GitHub Releases instead) ---
+dist/
+*.exe
