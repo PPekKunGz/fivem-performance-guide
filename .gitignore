@@ -1,0 +1,33 @@
+# --- personal / game config: never commit ---
+CitizenFX.ini
+fivem.cfg
+gta5_settings.xml
+ros_id.dat
+kvs/
+*.log
+
+# --- ReShade (presets, shaders, dxgi.dll): intentionally not published ---
+reshade-shaders/
+Reshade*.ini
+ReShade*.ini
+ReShade*.log
+dxgi.dll
+d3d11.dll
+
+# --- raw measurement dumps (tens of MB; the summarised data/ files are committed) ---
+fivem-frames*.csv
+PresentMon*.exe
+hw-*.csv
+samples*.csv
+*.bmp
+
+# --- BIOS images / misc ---
+*.zip
+bios/
+*-check.txt
+
+# --- tooling noise ---
+.claude/
+node_modules/
+*.tmp
+Thumbs.db

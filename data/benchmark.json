@@ -1,0 +1,1272 @@
+{
+  "runA": {
+    "frames": 161596,
+    "durationMin": 28.08,
+    "avgFps": 95.9,
+    "low1": 36.3,
+    "low01": 14.5,
+    "p50": 9.74,
+    "p90": 14.03,
+    "p99": 19.12,
+    "p999": 36.04,
+    "maxMs": 358.1,
+    "over25": 480,
+    "over33": 217,
+    "over50": 83,
+    "over100": 18,
+    "over250": 5,
+    "cpuBusyMs": 10.27,
+    "gpuBusyMs": 4.25,
+    "gpuTimeMs": 10.42,
+    "gpuWaitMs": 6.17,
+    "presentMode": "Composed: Copy with GPU GDI",
+    "histLabels": [
+      "<4",
+      "4-5",
+      "5-6",
+      "6-7",
+      "7-8",
+      "8-10",
+      "10-12",
+      "12-14",
+      "14-16.7",
+      "16.7-20",
+      "20-25",
+      "25-33",
+      "33-50",
+      "50-100",
+      ">100"
+    ],
+    "histShare": [
+      0.001,
+      0.005,
+      0.45,
+      8.979,
+      15.658,
+      27.619,
+      16.755,
+      20.356,
+      7.784,
+      1.631,
+      0.465,
+      0.163,
+      0.083,
+      0.04,
+      0.011
+    ],
+    "minutes": [
+      {
+        "minute": 0,
+        "fps": 63.3,
+        "low1": 60.1,
+        "maxMs": 67.8,
+        "over33": 2,
+        "over100": 0
+      },
+      {
+        "minute": 1,
+        "fps": 109.2,
+        "low1": 41.8,
+        "maxMs": 91.0,
+        "over33": 10,
+        "over100": 0
+      },
+      {
+        "minute": 2,
+        "fps": 112.8,
+        "low1": 42.1,
+        "maxMs": 196.7,
+        "over33": 8,
+        "over100": 2
+      },
+      {
+        "minute": 3,
+        "fps": 114.7,
+        "low1": 47.3,
+        "maxMs": 83.4,
+        "over33": 7,
+        "over100": 0
+      },
+      {
+        "minute": 4,
+        "fps": 124.6,
+        "low1": 64.6,
+        "maxMs": 35.6,
+        "over33": 2,
+        "over100": 0
+      },
+      {
+        "minute": 5,
+        "fps": 114.2,
+        "low1": 51.8,
+        "maxMs": 77.7,
+        "over33": 5,
+        "over100": 0
+      },
+      {
+        "minute": 6,
+        "fps": 129.4,
+        "low1": 61.2,
+        "maxMs": 93.7,
+        "over33": 2,
+        "over100": 0
+      },
+      {
+        "minute": 7,
+        "fps": 122.5,
+        "low1": 53.7,
+        "maxMs": 141.5,
+        "over33": 5,
+        "over100": 1
+      },
+      {
+        "minute": 8,
+        "fps": 126.5,
+        "low1": 51.2,
+        "maxMs": 78.8,
+        "over33": 4,
+        "over100": 0
+      },
+      {
+        "minute": 9,
+        "fps": 141.8,
+        "low1": 79.4,
+        "maxMs": 25.5,
+        "over33": 0,
+        "over100": 0
+      },
+      {
+        "minute": 10,
+        "fps": 115.6,
+        "low1": 46.6,
+        "maxMs": 196.8,
+        "over33": 6,
+        "over100": 2
+      },
+      {
+        "minute": 11,
+        "fps": 100.4,
+        "low1": 48.1,
+        "maxMs": 83.4,
+        "over33": 4,
+        "over100": 0
+      },
+      {
+        "minute": 12,
+        "fps": 97.1,
+        "low1": 22.3,
+        "maxMs": 349.8,
+        "over33": 23,
+        "over100": 4
+      },
+      {
+        "minute": 13,
+        "fps": 70.4,
+        "low1": 31.2,
+        "maxMs": 106.5,
+        "over33": 10,
+        "over100": 1
+      },
+      {
+        "minute": 14,
+        "fps": 72.1,
+        "low1": 25.1,
+        "maxMs": 264.9,
+        "over33": 18,
+        "over100": 1
+      },
+      {
+        "minute": 15,
+        "fps": 74.1,
+        "low1": 25.2,
+        "maxMs": 70.8,
+        "over33": 27,
+        "over100": 0
+      },
+      {
+        "minute": 16,
+        "fps": 85.3,
+        "low1": 33.7,
+        "maxMs": 89.8,
+        "over33": 12,
+        "over100": 0
+      },
+      {
+        "minute": 17,
+        "fps": 101.4,
+        "low1": 57.0,
+        "maxMs": 79.1,
+        "over33": 3,
+        "over100": 0
+      },
+      {
+        "minute": 18,
+        "fps": 82.8,
+        "low1": 21.6,
+        "maxMs": 358.1,
+        "over33": 19,
+        "over100": 4
+      },
+      {
+        "minute": 19,
+        "fps": 88.6,
+        "low1": 26.1,
+        "maxMs": 333.6,
+        "over33": 8,
+        "over100": 3
+      },
+      {
+        "minute": 20,
+        "fps": 76.1,
+        "low1": 40.1,
+        "maxMs": 72.9,
+        "over33": 3,
+        "over100": 0
+      },
+      {
+        "minute": 21,
+        "fps": 74.8,
+        "low1": 42.5,
+        "maxMs": 53.4,
+        "over33": 3,
+        "over100": 0
+      },
+      {
+        "minute": 22,
+        "fps": 75.4,
+        "low1": 42.0,
+        "maxMs": 85.4,
+        "over33": 3,
+        "over100": 0
+      },
+      {
+        "minute": 23,
+        "fps": 70.1,
+        "low1": 30.1,
+        "maxMs": 93.0,
+        "over33": 14,
+        "over100": 0
+      },
+      {
+        "minute": 24,
+        "fps": 76.2,
+        "low1": 45.4,
+        "maxMs": 35.0,
+        "over33": 1,
+        "over100": 0
+      },
+      {
+        "minute": 25,
+        "fps": 72.2,
+        "low1": 34.1,
+        "maxMs": 91.5,
+        "over33": 6,
+        "over100": 0
+      },
+      {
+        "minute": 26,
+        "fps": 79.0,
+        "low1": 43.5,
+        "maxMs": 83.5,
+        "over33": 5,
+        "over100": 0
+      },
+      {
+        "minute": 27,
+        "fps": 77.0,
+        "low1": 45.5,
+        "maxMs": 42.2,
+        "over33": 4,
+        "over100": 0
+      }
+    ]
+  },
+  "runB": {
+    "frames": 26814,
+    "durationMin": 3.08,
+    "avgFps": 144.9,
+    "low1": 56.6,
+    "low01": 18.4,
+    "p50": 6.79,
+    "p90": 8.01,
+    "p99": 10.06,
+    "p999": 29.27,
+    "maxMs": 162.6,
+    "over25": 36,
+    "over33": 23,
+    "over50": 8,
+    "over100": 3,
+    "over250": 0,
+    "cpuBusyMs": 6.78,
+    "gpuBusyMs": 3.6,
+    "gpuTimeMs": 6.89,
+    "gpuWaitMs": 3.29,
+    "presentMode": "Composed: Copy with GPU GDI",
+    "histLabels": [
+      "<4",
+      "4-5",
+      "5-6",
+      "6-7",
+      "7-8",
+      "8-10",
+      "10-12",
+      "12-14",
+      "14-16.7",
+      "16.7-20",
+      "20-25",
+      "25-33",
+      "33-50",
+      "50-100",
+      ">100"
+    ],
+    "histShare": [
+      0.0,
+      2.849,
+      14.899,
+      42.399,
+      29.757,
+      9.077,
+      0.526,
+      0.153,
+      0.067,
+      0.078,
+      0.06,
+      0.048,
+      0.056,
+      0.019,
+      0.011
+    ],
+    "minutes": [
+      {
+        "minute": 0,
+        "fps": 71.6,
+        "low1": 50.2,
+        "maxMs": 108.6,
+        "over33": 6,
+        "over100": 1
+      },
+      {
+        "minute": 1,
+        "fps": 156.9,
+        "low1": 58.3,
+        "maxMs": 162.6,
+        "over33": 7,
+        "over100": 1
+      },
+      {
+        "minute": 2,
+        "fps": 135.7,
+        "low1": 54.9,
+        "maxMs": 104.0,
+        "over33": 9,
+        "over100": 1
+      }
+    ]
+  },
+  "runC": {
+    "frames": 324589,
+    "durationMin": 30.0,
+    "avgFps": 180.3,
+    "low1": 70.7,
+    "low01": 26.2,
+    "p50": 5.11,
+    "p90": 7.46,
+    "p99": 10.11,
+    "p999": 16.7,
+    "maxMs": 158.4,
+    "over25": 171,
+    "over33": 114,
+    "over50": 72,
+    "over100": 18,
+    "over250": 0,
+    "cpuBusyMs": 5.43,
+    "gpuBusyMs": 3.29,
+    "gpuTimeMs": 5.51,
+    "gpuWaitMs": 2.22,
+    "presentMode": "Composed: Copy with GPU GDI",
+    "histLabels": [
+      "<4",
+      "4-5",
+      "5-6",
+      "6-7",
+      "7-8",
+      "8-10",
+      "10-12",
+      "12-14",
+      "14-16.7",
+      "16.7-20",
+      "20-25",
+      "25-33",
+      "33-50",
+      "50-100",
+      ">100"
+    ],
+    "histShare": [
+      6.182,
+      40.152,
+      23.594,
+      15.028,
+      9.27,
+      4.694,
+      0.752,
+      0.171,
+      0.056,
+      0.026,
+      0.022,
+      0.018,
+      0.013,
+      0.017,
+      0.006
+    ],
+    "minutes": [
+      {
+        "minute": 0,
+        "fps": 64.7,
+        "low1": 68.1,
+        "maxMs": 37.3,
+        "over33": 2,
+        "over100": 0
+      },
+      {
+        "minute": 1,
+        "fps": 180.6,
+        "low1": 84.1,
+        "maxMs": 65.4,
+        "over33": 3,
+        "over100": 0
+      },
+      {
+        "minute": 2,
+        "fps": 203.7,
+        "low1": 70.7,
+        "maxMs": 150.5,
+        "over33": 6,
+        "over100": 3
+      },
+      {
+        "minute": 3,
+        "fps": 229.3,
+        "low1": 79.3,
+        "maxMs": 158.4,
+        "over33": 8,
+        "over100": 3
+      },
+      {
+        "minute": 4,
+        "fps": 218.2,
+        "low1": 71.7,
+        "maxMs": 152.1,
+        "over33": 8,
+        "over100": 4
+      },
+      {
+        "minute": 5,
+        "fps": 200.8,
+        "low1": 73.8,
+        "maxMs": 152.5,
+        "over33": 7,
+        "over100": 2
+      },
+      {
+        "minute": 6,
+        "fps": 179.5,
+        "low1": 90.4,
+        "maxMs": 45.3,
+        "over33": 3,
+        "over100": 0
+      },
+      {
+        "minute": 7,
+        "fps": 187.8,
+        "low1": 85.7,
+        "maxMs": 134.7,
+        "over33": 2,
+        "over100": 1
+      },
+      {
+        "minute": 8,
+        "fps": 213.1,
+        "low1": 109.9,
+        "maxMs": 109.7,
+        "over33": 2,
+        "over100": 2
+      },
+      {
+        "minute": 9,
+        "fps": 224.4,
+        "low1": 160.2,
+        "maxMs": 17.1,
+        "over33": 0,
+        "over100": 0
+      },
+      {
+        "minute": 10,
+        "fps": 202.4,
+        "low1": 102.9,
+        "maxMs": 59.3,
+        "over33": 3,
+        "over100": 0
+      },
+      {
+        "minute": 11,
+        "fps": 195.2,
+        "low1": 89.4,
+        "maxMs": 70.8,
+        "over33": 3,
+        "over100": 0
+      },
+      {
+        "minute": 12,
+        "fps": 192.6,
+        "low1": 96.7,
+        "maxMs": 54.3,
+        "over33": 2,
+        "over100": 0
+      },
+      {
+        "minute": 13,
+        "fps": 186.4,
+        "low1": 88.9,
+        "maxMs": 71.1,
+        "over33": 3,
+        "over100": 0
+      },
+      {
+        "minute": 14,
+        "fps": 206.4,
+        "low1": 107.7,
+        "maxMs": 51.8,
+        "over33": 1,
+        "over100": 0
+      },
+      {
+        "minute": 15,
+        "fps": 219.4,
+        "low1": 100.5,
+        "maxMs": 71.7,
+        "over33": 1,
+        "over100": 0
+      },
+      {
+        "minute": 16,
+        "fps": 199.0,
+        "low1": 91.2,
+        "maxMs": 52.7,
+        "over33": 2,
+        "over100": 0
+      },
+      {
+        "minute": 17,
+        "fps": 204.3,
+        "low1": 82.8,
+        "maxMs": 82.6,
+        "over33": 5,
+        "over100": 0
+      },
+      {
+        "minute": 18,
+        "fps": 218.9,
+        "low1": 104.7,
+        "maxMs": 41.1,
+        "over33": 1,
+        "over100": 0
+      },
+      {
+        "minute": 19,
+        "fps": 179.8,
+        "low1": 93.3,
+        "maxMs": 66.3,
+        "over33": 3,
+        "over100": 0
+      },
+      {
+        "minute": 20,
+        "fps": 183.0,
+        "low1": 89.6,
+        "maxMs": 136.3,
+        "over33": 2,
+        "over100": 1
+      },
+      {
+        "minute": 21,
+        "fps": 154.6,
+        "low1": 66.4,
+        "maxMs": 100.8,
+        "over33": 7,
+        "over100": 1
+      },
+      {
+        "minute": 22,
+        "fps": 137.4,
+        "low1": 60.3,
+        "maxMs": 68.3,
+        "over33": 5,
+        "over100": 0
+      },
+      {
+        "minute": 23,
+        "fps": 127.7,
+        "low1": 63.0,
+        "maxMs": 54.4,
+        "over33": 2,
+        "over100": 0
+      },
+      {
+        "minute": 24,
+        "fps": 117.5,
+        "low1": 49.7,
+        "maxMs": 96.8,
+        "over33": 7,
+        "over100": 0
+      },
+      {
+        "minute": 25,
+        "fps": 127.7,
+        "low1": 63.6,
+        "maxMs": 59.5,
+        "over33": 2,
+        "over100": 0
+      },
+      {
+        "minute": 26,
+        "fps": 142.4,
+        "low1": 52.4,
+        "maxMs": 69.1,
+        "over33": 9,
+        "over100": 0
+      },
+      {
+        "minute": 27,
+        "fps": 137.7,
+        "low1": 59.7,
+        "maxMs": 68.0,
+        "over33": 7,
+        "over100": 0
+      },
+      {
+        "minute": 28,
+        "fps": 138.9,
+        "low1": 65.3,
+        "maxMs": 80.7,
+        "over33": 4,
+        "over100": 0
+      },
+      {
+        "minute": 29,
+        "fps": 160.4,
+        "low1": 70.0,
+        "maxMs": 155.0,
+        "over33": 4,
+        "over100": 1
+      }
+    ]
+  },
+  "systemA_perMinute": [
+    {
+      "minute": 0,
+      "gpuPct": 47.1,
+      "maxP": 74.3,
+      "vramMB": 5788.0,
+      "freeRamMB": 5925.0,
+      "diskMBs": 5.2
+    },
+    {
+      "minute": 1,
+      "gpuPct": 51.2,
+      "maxP": 75.6,
+      "vramMB": 5847.0,
+      "freeRamMB": 5744.0,
+      "diskMBs": 5.0
+    },
+    {
+      "minute": 2,
+      "gpuPct": 47.0,
+      "maxP": 74.2,
+      "vramMB": 5893.0,
+      "freeRamMB": 5923.0,
+      "diskMBs": 4.8
+    },
+    {
+      "minute": 3,
+      "gpuPct": 49.0,
+      "maxP": 75.0,
+      "vramMB": 5797.0,
+      "freeRamMB": 6064.0,
+      "diskMBs": 4.8
+    },
+    {
+      "minute": 4,
+      "gpuPct": 50.4,
+      "maxP": 74.0,
+      "vramMB": 5869.0,
+      "freeRamMB": 5843.0,
+      "diskMBs": 1.6
+    },
+    {
+      "minute": 5,
+      "gpuPct": 50.1,
+      "maxP": 76.5,
+      "vramMB": 5940.0,
+      "freeRamMB": 5562.0,
+      "diskMBs": 2.9
+    },
+    {
+      "minute": 6,
+      "gpuPct": 49.3,
+      "maxP": 73.4,
+      "vramMB": 5886.0,
+      "freeRamMB": 5432.0,
+      "diskMBs": 3.3
+    },
+    {
+      "minute": 7,
+      "gpuPct": 44.7,
+      "maxP": 75.2,
+      "vramMB": 5937.0,
+      "freeRamMB": 5512.0,
+      "diskMBs": 2.0
+    },
+    {
+      "minute": 8,
+      "gpuPct": 47.7,
+      "maxP": 71.8,
+      "vramMB": 5902.0,
+      "freeRamMB": 5638.0,
+      "diskMBs": 0.3
+    },
+    {
+      "minute": 9,
+      "gpuPct": 41.6,
+      "maxP": 74.6,
+      "vramMB": 5965.0,
+      "freeRamMB": 5589.0,
+      "diskMBs": 1.4
+    },
+    {
+      "minute": 10,
+      "gpuPct": 43.0,
+      "maxP": 71.6,
+      "vramMB": 6092.0,
+      "freeRamMB": 5348.0,
+      "diskMBs": 1.0
+    },
+    {
+      "minute": 11,
+      "gpuPct": 39.4,
+      "maxP": 75.6,
+      "vramMB": 6103.0,
+      "freeRamMB": 5072.0,
+      "diskMBs": 10.7
+    },
+    {
+      "minute": 12,
+      "gpuPct": 34.1,
+      "maxP": 77.2,
+      "vramMB": 5990.0,
+      "freeRamMB": 3821.0,
+      "diskMBs": 32.7
+    },
+    {
+      "minute": 13,
+      "gpuPct": 35.0,
+      "maxP": 73.5,
+      "vramMB": 6074.0,
+      "freeRamMB": 3687.0,
+      "diskMBs": 3.5
+    },
+    {
+      "minute": 14,
+      "gpuPct": 29.8,
+      "maxP": 71.9,
+      "vramMB": 6144.0,
+      "freeRamMB": 3624.0,
+      "diskMBs": 8.7
+    },
+    {
+      "minute": 15,
+      "gpuPct": 34.5,
+      "maxP": 73.0,
+      "vramMB": 6335.0,
+      "freeRamMB": 4093.0,
+      "diskMBs": 1.1
+    },
+    {
+      "minute": 16,
+      "gpuPct": 40.1,
+      "maxP": 75.0,
+      "vramMB": 6249.0,
+      "freeRamMB": 4206.0,
+      "diskMBs": 2.2
+    },
+    {
+      "minute": 17,
+      "gpuPct": 41.8,
+      "maxP": 75.8,
+      "vramMB": 6249.0,
+      "freeRamMB": 4699.0,
+      "diskMBs": 8.4
+    },
+    {
+      "minute": 18,
+      "gpuPct": 44.1,
+      "maxP": 77.4,
+      "vramMB": 6281.0,
+      "freeRamMB": 4789.0,
+      "diskMBs": 8.1
+    },
+    {
+      "minute": 19,
+      "gpuPct": 36.7,
+      "maxP": 69.3,
+      "vramMB": 6235.0,
+      "freeRamMB": 4522.0,
+      "diskMBs": 3.3
+    },
+    {
+      "minute": 20,
+      "gpuPct": 38.4,
+      "maxP": 70.5,
+      "vramMB": 6391.0,
+      "freeRamMB": 4111.0,
+      "diskMBs": 4.0
+    },
+    {
+      "minute": 21,
+      "gpuPct": 36.0,
+      "maxP": 74.1,
+      "vramMB": 6454.0,
+      "freeRamMB": 4291.0,
+      "diskMBs": 1.0
+    },
+    {
+      "minute": 22,
+      "gpuPct": 37.1,
+      "maxP": 76.7,
+      "vramMB": 6408.0,
+      "freeRamMB": 3926.0,
+      "diskMBs": 8.3
+    },
+    {
+      "minute": 23,
+      "gpuPct": 38.1,
+      "maxP": 72.7,
+      "vramMB": 6523.0,
+      "freeRamMB": 3709.0,
+      "diskMBs": 4.9
+    },
+    {
+      "minute": 24,
+      "gpuPct": 39.4,
+      "maxP": 76.8,
+      "vramMB": 6436.0,
+      "freeRamMB": 3692.0,
+      "diskMBs": 2.1
+    },
+    {
+      "minute": 25,
+      "gpuPct": 36.2,
+      "maxP": 75.0,
+      "vramMB": 6343.0,
+      "freeRamMB": 3539.0,
+      "diskMBs": 20.7
+    },
+    {
+      "minute": 26,
+      "gpuPct": 35.2,
+      "maxP": 72.0,
+      "vramMB": 6235.0,
+      "freeRamMB": 4308.0,
+      "diskMBs": 0.9
+    },
+    {
+      "minute": 27,
+      "gpuPct": 36.4,
+      "maxP": 73.0,
+      "vramMB": 6437.0,
+      "freeRamMB": 4713.0,
+      "diskMBs": 0.7
+    },
+    {
+      "minute": 28,
+      "gpuPct": 36.8,
+      "maxP": 78.2,
+      "vramMB": 6244.0,
+      "freeRamMB": 5055.0,
+      "diskMBs": 0.7
+    }
+  ],
+  "systemA_stats": {
+    "vramMB": {
+      "max": 6690.0,
+      "avg": 6115.9,
+      "min": 5599.0
+    },
+    "gpuPct": {
+      "max": 68.0,
+      "avg": 41.5,
+      "min": 1.0
+    },
+    "tempC": {
+      "max": 57.0,
+      "avg": 53.5,
+      "min": 49.0
+    },
+    "maxP": {
+      "max": 100.0,
+      "avg": 74.2,
+      "min": 55.0
+    },
+    "freeRamMB": {
+      "max": 6236.0,
+      "avg": 4843.0,
+      "min": 2458.0
+    }
+  },
+  "hwC_perMinute": [
+    {
+      "minute": 0,
+      "cpuTempAvg": 75.8,
+      "cpuTempMax": 78.0,
+      "cpuW": 124.1,
+      "pClkMHz": 4529.8,
+      "mosC": 63.0,
+      "gpuC": 56.5
+    },
+    {
+      "minute": 1,
+      "cpuTempAvg": 75.8,
+      "cpuTempMax": 79.0,
+      "cpuW": 124.5,
+      "pClkMHz": 4523.8,
+      "mosC": 63.0,
+      "gpuC": 58.6
+    },
+    {
+      "minute": 2,
+      "cpuTempAvg": 76.1,
+      "cpuTempMax": 79.0,
+      "cpuW": 124.4,
+      "pClkMHz": 4572.4,
+      "mosC": 63.0,
+      "gpuC": 59.2
+    },
+    {
+      "minute": 3,
+      "cpuTempAvg": 76.1,
+      "cpuTempMax": 79.0,
+      "cpuW": 123.8,
+      "pClkMHz": 4559.0,
+      "mosC": 63.0,
+      "gpuC": 59.0
+    },
+    {
+      "minute": 4,
+      "cpuTempAvg": 76.2,
+      "cpuTempMax": 78.0,
+      "cpuW": 126.6,
+      "pClkMHz": 4563.5,
+      "mosC": 63.0,
+      "gpuC": 59.5
+    },
+    {
+      "minute": 5,
+      "cpuTempAvg": 75.7,
+      "cpuTempMax": 79.0,
+      "cpuW": 125.5,
+      "pClkMHz": 4532.9,
+      "mosC": 63.0,
+      "gpuC": 57.9
+    },
+    {
+      "minute": 6,
+      "cpuTempAvg": 75.6,
+      "cpuTempMax": 78.0,
+      "cpuW": 125.2,
+      "pClkMHz": 4516.2,
+      "mosC": 63.0,
+      "gpuC": 59.4
+    },
+    {
+      "minute": 7,
+      "cpuTempAvg": 75.8,
+      "cpuTempMax": 78.0,
+      "cpuW": 123.2,
+      "pClkMHz": 4498.1,
+      "mosC": 63.0,
+      "gpuC": 61.3
+    },
+    {
+      "minute": 8,
+      "cpuTempAvg": 76.7,
+      "cpuTempMax": 79.0,
+      "cpuW": 125.9,
+      "pClkMHz": 4526.2,
+      "mosC": 63.0,
+      "gpuC": 62.2
+    },
+    {
+      "minute": 9,
+      "cpuTempAvg": 76.9,
+      "cpuTempMax": 79.0,
+      "cpuW": 123.7,
+      "pClkMHz": 4535.2,
+      "mosC": 63.0,
+      "gpuC": 62.3
+    },
+    {
+      "minute": 10,
+      "cpuTempAvg": 76.3,
+      "cpuTempMax": 79.0,
+      "cpuW": 125.7,
+      "pClkMHz": 4517.7,
+      "mosC": 63.0,
+      "gpuC": 60.9
+    },
+    {
+      "minute": 11,
+      "cpuTempAvg": 76.4,
+      "cpuTempMax": 78.0,
+      "cpuW": 124.7,
+      "pClkMHz": 4495.1,
+      "mosC": 63.0,
+      "gpuC": 60.7
+    },
+    {
+      "minute": 12,
+      "cpuTempAvg": 76.2,
+      "cpuTempMax": 79.0,
+      "cpuW": 124.2,
+      "pClkMHz": 4499.6,
+      "mosC": 63.2,
+      "gpuC": 61.7
+    },
+    {
+      "minute": 13,
+      "cpuTempAvg": 76.9,
+      "cpuTempMax": 80.0,
+      "cpuW": 124.3,
+      "pClkMHz": 4502.6,
+      "mosC": 63.4,
+      "gpuC": 61.6
+    },
+    {
+      "minute": 14,
+      "cpuTempAvg": 75.5,
+      "cpuTempMax": 77.0,
+      "cpuW": 125.8,
+      "pClkMHz": 4502.8,
+      "mosC": 63.5,
+      "gpuC": 62.0
+    },
+    {
+      "minute": 15,
+      "cpuTempAvg": 76.3,
+      "cpuTempMax": 79.0,
+      "cpuW": 124.6,
+      "pClkMHz": 4507.2,
+      "mosC": 63.5,
+      "gpuC": 62.3
+    },
+    {
+      "minute": 16,
+      "cpuTempAvg": 76.2,
+      "cpuTempMax": 79.0,
+      "cpuW": 127.3,
+      "pClkMHz": 4504.4,
+      "mosC": 63.5,
+      "gpuC": 63.5
+    },
+    {
+      "minute": 17,
+      "cpuTempAvg": 76.2,
+      "cpuTempMax": 80.0,
+      "cpuW": 125.4,
+      "pClkMHz": 4514.7,
+      "mosC": 63.5,
+      "gpuC": 62.2
+    },
+    {
+      "minute": 18,
+      "cpuTempAvg": 76.2,
+      "cpuTempMax": 79.0,
+      "cpuW": 124.0,
+      "pClkMHz": 4504.1,
+      "mosC": 63.5,
+      "gpuC": 61.0
+    },
+    {
+      "minute": 19,
+      "cpuTempAvg": 77.0,
+      "cpuTempMax": 79.0,
+      "cpuW": 123.5,
+      "pClkMHz": 4517.7,
+      "mosC": 63.6,
+      "gpuC": 59.6
+    },
+    {
+      "minute": 20,
+      "cpuTempAvg": 76.7,
+      "cpuTempMax": 78.0,
+      "cpuW": 126.5,
+      "pClkMHz": 4513.2,
+      "mosC": 63.5,
+      "gpuC": 59.0
+    },
+    {
+      "minute": 21,
+      "cpuTempAvg": 77.0,
+      "cpuTempMax": 82.0,
+      "cpuW": 125.1,
+      "pClkMHz": 4523.8,
+      "mosC": 63.5,
+      "gpuC": 56.9
+    },
+    {
+      "minute": 22,
+      "cpuTempAvg": 75.9,
+      "cpuTempMax": 78.0,
+      "cpuW": 126.3,
+      "pClkMHz": 4526.8,
+      "mosC": 63.5,
+      "gpuC": 55.8
+    },
+    {
+      "minute": 23,
+      "cpuTempAvg": 76.0,
+      "cpuTempMax": 79.0,
+      "cpuW": 124.2,
+      "pClkMHz": 4532.9,
+      "mosC": 63.0,
+      "gpuC": 55.3
+    },
+    {
+      "minute": 24,
+      "cpuTempAvg": 76.0,
+      "cpuTempMax": 79.0,
+      "cpuW": 125.2,
+      "pClkMHz": 4513.2,
+      "mosC": 63.0,
+      "gpuC": 56.0
+    },
+    {
+      "minute": 25,
+      "cpuTempAvg": 76.5,
+      "cpuTempMax": 78.0,
+      "cpuW": 125.8,
+      "pClkMHz": 4541.9,
+      "mosC": 63.0,
+      "gpuC": 56.0
+    },
+    {
+      "minute": 26,
+      "cpuTempAvg": 76.5,
+      "cpuTempMax": 79.0,
+      "cpuW": 124.8,
+      "pClkMHz": 4516.2,
+      "mosC": 63.0,
+      "gpuC": 55.3
+    },
+    {
+      "minute": 27,
+      "cpuTempAvg": 75.5,
+      "cpuTempMax": 79.0,
+      "cpuW": 125.1,
+      "pClkMHz": 4510.2,
+      "mosC": 63.0,
+      "gpuC": 56.9
+    },
+    {
+      "minute": 28,
+      "cpuTempAvg": 75.9,
+      "cpuTempMax": 79.0,
+      "cpuW": 124.8,
+      "pClkMHz": 4518.8,
+      "mosC": 62.9,
+      "gpuC": 58.0
+    },
+    {
+      "minute": 29,
+      "cpuTempAvg": 76.0,
+      "cpuTempMax": 78.0,
+      "cpuW": 125.0,
+      "pClkMHz": 4531.8,
+      "mosC": 62.7,
+      "gpuC": 60.3
+    }
+  ],
+  "hwC_stats": {
+    "vrmC": {
+      "max": 64.0,
+      "avg": 63.2,
+      "min": 62.5
+    },
+    "pClkMax": {
+      "max": 4688.5,
+      "avg": 4521.8,
+      "min": 4489.0
+    },
+    "cpuPkgC": {
+      "max": 82.0,
+      "avg": 76.2,
+      "min": 73.0
+    },
+    "cpuPkgW": {
+      "max": 139.6,
+      "avg": 125.0,
+      "min": 109.6
+    },
+    "pCoreMaxC": {
+      "max": 80.0,
+      "avg": 76.2,
+      "min": 73.0
+    },
+    "samples": 1974,
+    "gpuC": {
+      "max": 64.8,
+      "avg": 59.4,
+      "min": 54.1
+    }
+  },
+  "systemB_stats": {
+    "gpuPct": {
+      "max": 67.0,
+      "avg": 50.03,
+      "min": 27.0
+    },
+    "freeRamMB": {
+      "max": 15049.0,
+      "avg": 14102.76,
+      "min": 13501.0
+    },
+    "maxP": {
+      "max": 92.0,
+      "avg": 69.91,
+      "min": 52.0
+    },
+    "topPclkGHz": {
+      "max": 4.58,
+      "avg": 4.5,
+      "min": 4.48
+    },
+    "cpuW": {
+      "max": 137.4,
+      "avg": 123.88,
+      "min": 111.3
+    },
+    "vramMB": {
+      "max": 6071.0,
+      "avg": 5772.71,
+      "min": 5384.0
+    },
+    "gpuTemp": {
+      "max": 59.0,
+      "avg": 57.24,
+      "min": 56.0
+    },
+    "avgPclkGHz": {
+      "max": 4.59,
+      "avg": 4.5,
+      "min": 4.48
+    }
+  }
+}
