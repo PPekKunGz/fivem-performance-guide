@@ -3,6 +3,8 @@
 โปรแกรมเล็ก ๆ ในถาดระบบ (system tray) ที่ **ล็อกเกม FiveM ให้ใช้เฉพาะ P-core** ของ CPU Intel แบบ hybrid (รุ่น 12–14)
 เหตุผลและผลวัด: [BENCHMARK.md ข้อ 7](../../BENCHMARK.md#7-cpu-ไฟ-ความเร็ว-อุณหภูมิ) · คู่มือ: [docs/GUIDE.md ข้อ 4](../../docs/GUIDE.md#4-ล็อกเกมให้ใช้-p-core-cpu-intel-รุ่น-12-14)
 
+**[⬇ ดาวน์โหลด PCoreLock.exe](https://github.com/PPekKunGz/fivem-performance-guide/releases/latest)** (ไฟล์เดียว ~24 KB ตรวจ SHA-256 ได้ในหน้า release)
+
 > สถานะ: **v0.1 ทดลอง** ทดสอบบนเครื่องเดียว (i7-14700F, Windows 11) โปรแกรมไม่ได้เซ็นดิจิทัล ตอนโหลดมา Windows SmartScreen อาจเตือน
 
 ## จุดเด่น
