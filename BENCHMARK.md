@@ -52,15 +52,33 @@
 | **แรม** | 2 × 16 GB Kingston `KF3200C16D4/16GX` DDR4-3200 CL16 · XMP Profile 1: 3200 MHz 16-20-20-39 1.35 V · Gear 1 |
 | **การ์ดจอ** | NVIDIA GeForce RTX 5060 8 GB (Palit Dual) · PCIe Gen4 x8 · Re-Size BAR เปิด (BAR1 = 8192 MiB) |
 | **ไดรเวอร์การ์ดจอ** | Windows driver version **32.0.16.1742** (ลงวันที่ 30 ก.ย. 2026) — เทียบเป็นเลขเวอร์ชัน NVIDIA ≈ 617.42 |
-| **ที่เก็บเกม** | NVMe SSD WD_BLACK SN770 500 GB |
+| **ที่เก็บเกม** | GTA V บน NVMe WD_BLACK SN770 500 GB · FiveM (ตัวโปรแกรมและ cache) บน NVMe WD_BLACK SN850X 1 TB |
 | **จอ** | 2560×1440 @ 200 Hz · Screen Type: Full Screen · VSync ปิด |
-| **ระบบปฏิบัติการ** | Windows 11 Pro build 26300 · แผนพลังงาน High performance · BitLocker ปิด |
+| **ระบบปฏิบัติการ** | Windows 11 Pro **26H2 (build 26300.9974)** ที่ปรับแต่งด้วย **ReviOS 11 26.10** ผ่าน Playbook จาก [revi.cc](https://revi.cc) · แผนพลังงาน High performance · BitLocker ปิด (ดู[หมายเหตุ ReviOS](#หมายเหตุ-revios)) |
 | **ซิงค์ CPU** | ซิงค์ลม (ไม่ทราบรุ่น; ช่อง PUMP1 ไม่มีปั๊ม) |
 | **เกม** | FiveM (beta channel) · game build **3889** · DirectX 11 |
 | **เซิร์ฟเวอร์** | เซิร์ฟ RP ภาษาไทยขนาดใหญ่ ~1,800/2,000 คน, มี MLO/รถ addon จำนวนมาก (server cache ~12 GB) |
-| **กราฟิกในเกม** | ต่ำถึงปานกลาง: Texture Normal (เดิม High), Shadow High, Reflection/Water/Grass/Particle/Shader Normal, Tessellation/SSAO/Motion Blur/DoF ปิด, MSAA ปิด, FXAA เปิด, Population Density 0.3, Variety 0, LodScale 0.5 |
+| **กราฟิกในเกม** | ตั้งต่ำเกือบทั้งหมด (Texture Normal เดิม High) ดู[ตารางละเอียด](#ตั้งค่ากราฟิกในเกม) |
 | **ReShade** | Technicolor2 + ColorMatrix + Curves (ไม่มี RadiantGI), Performance Mode เปิด |
 | **จอเสมือน** | spacedesk / Virtual Display Driver ถูกปิดไว้ระหว่างวัด |
+
+### ตั้งค่ากราฟิกในเกม
+
+อ่านจากเมนู Settings ของเกมโดยตรง (DirectX 11) ใช้ค่าเดียวกันทั้งก่อนและหลัง ยกเว้น Texture Quality ที่เดิมเป็น High
+
+| หมวด | ค่า |
+|---|---|
+| จอ | Screen Type **Full Screen** · 2560×1440 · Render Resolution 2560×1440 · VSync **ปิด** · Pause on Focus Loss ปิด |
+| Anti-aliasing | **FXAA เปิด** · MSAA ปิด · NVIDIA TXAA ปิด · Reflection MSAA ปิด |
+| คุณภาพ | Texture **Normal** · Shader Normal · Shadow Normal · Reflection Normal · Water Normal · Particles Normal · Grass Normal · Post FX Normal |
+| เงาและแสง | Soft Shadows **Sharp** · Ambient Occlusion ปิด · Tessellation ปิด · Long Shadows ปิด · High Resolution Shadows ปิด |
+| เอฟเฟกต์ | Motion Blur 0 · Depth of Field ปิด · Anisotropic Filtering x16 |
+| ระยะและความหนาแน่น | Distance Scaling และ Extended Texture Budget ตั้งค่าต่ำ (แถบเลื่อนอยู่ช่วงต้น) · Extended Distance Scaling / Extended Shadows Distance ต่ำสุด · High Detail Streaming While Flying ปิด · Population Density ต่ำ (~0.3) · Population Variety ต่ำสุด |
+| อื่น ๆ | Ignore Suggested Limits ปิด · เมนูแสดง Video Memory 2,522 / 8,123 MB |
+
+### หมายเหตุ ReviOS
+
+เครื่องนี้ใช้ Windows 11 Pro ที่ติดตั้ง Playbook **ReviOS 11 26.10** ซึ่งเป็น playbook ปรับแต่ง/ลดฟีเจอร์เบื้องหลังของ Windows (รายละเอียดดูที่เว็บของโปรเจกต์ ผมไม่ได้ตรวจว่าตัดอะไรออกบ้างในเครื่องนี้) จึง **อาจมีภาระของ Windows เองต่ำกว่าเครื่องปกติ** ผลที่ได้ (ทั้งก่อนและหลัง) จึงอาจดีกว่า Windows ติดตั้งสด ๆ เล็กน้อย โดยเฉพาะ frame time ที่นิ่งและ RAM ที่ว่าง ผลต่าง **ก่อน/หลัง** ที่ได้จากการแก้ BIOS ไม่น่าได้รับผลมาก เพราะเงื่อนไขอื่นเหมือนกัน แต่ **ตัวเลขสัมบูรณ์บนเครื่องคุณอาจต่างกัน** ผมไม่ได้ทดสอบบน Windows แบบไม่ปรับแต่ง
 
 ### เครื่องมือวัด
 
