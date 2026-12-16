@@ -1,0 +1,75 @@
+name: Release PCoreLock
+
+# Runs when a tag like v0.4.0 is pushed. It builds PCoreLock.exe from the code in this repo with the C# compiler that
+# ships with Windows (tools/pcore-lock/build.cmd), then creates a DRAFT release with:
+#   - PCoreLock.exe
+#   - SHA256SUMS.txt
+#   - a build attestation (lets anyone run: gh attestation verify PCoreLock.exe --repo PPekKunGz/fivem-performance-guide)
+# The release stays a draft until the owner reviews it and presses Publish.
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write        # create the release
+  id-token: write        # sign the attestation
+  attestations: write    # store the attestation
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Tag must match the version inside the code
+        shell: pwsh
+        run: |
+          $tag = "${{ github.ref_name }}".TrimStart('v')
+          $m = Select-String -Path tools/pcore-lock/PCoreLock.cs -Pattern 'public const string Version = "([^"]+)"'
+          $code = $m[0].Matches[0].Groups[1].Value      # first match = Program.Version (the second one is ReShade's)
+          if ($tag -ne $code) { Write-Error "Tag v$tag does not match Program.Version $code in PCoreLock.cs"; exit 1 }
+          "Version $code OK"
+
+      - name: Build
+        shell: cmd
+        working-directory: tools/pcore-lock
+        run: build.cmd
+
+      - name: Check the built file
+        shell: pwsh
+        run: |
+          $f = Get-Item tools/pcore-lock/dist/PCoreLock.exe
+          $v = $f.VersionInfo
+          "Size: $($f.Length) bytes · $($v.CompanyName) · $($v.ProductName) · $($v.FileVersion)"
+          $tag = "${{ github.ref_name }}".TrimStart('v')
+          if ($v.CompanyName -ne 'PPekKunGzDev' -or $v.ProductName -ne 'FiveM Performance Guide' -or -not $v.FileVersion.StartsWith($tag)) { Write-Error 'Version info does not match'; exit 1 }
+
+      - name: SHA-256
+        shell: pwsh
+        working-directory: tools/pcore-lock/dist
+        run: |
+          $h = (Get-FileHash PCoreLock.exe -Algorithm SHA256).Hash.ToLower()
+          "$h *PCoreLock.exe" | Out-File -Encoding ascii SHA256SUMS.txt
+          Get-Content SHA256SUMS.txt
+
+      - name: Attest build provenance
+        uses: actions/attest-build-provenance@v2
+        with:
+          subject-path: tools/pcore-lock/dist/PCoreLock.exe
+
+      - name: Create draft release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $tag = "${{ github.ref_name }}"
+          $sha = (Get-Content tools/pcore-lock/dist/SHA256SUMS.txt).Split(' ')[0]
+          $notes = @"
+          SHA-256: ``$sha``
+
+          Check it yourself: ``Get-FileHash .\PCoreLock.exe -Algorithm SHA256``
+          Check where it was built: ``gh attestation verify PCoreLock.exe --repo ${{ github.repository }}``
+
+          The exe is not code-signed, so Windows SmartScreen may warn on first run.
+          "@
+          gh release create $tag tools/pcore-lock/dist/PCoreLock.exe tools/pcore-lock/dist/SHA256SUMS.txt --draft --title "PCoreLock $tag" --notes $notes
