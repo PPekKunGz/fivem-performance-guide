@@ -8,11 +8,11 @@ const ROOT = path.join(__dirname, '..');
 const D = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'benchmark.json'), 'utf8'));
 const A = D.runA, B = D.runB, C = D.runC;
 
-// ---------- palette (validated with the dataviz validator, both modes pass) ----------
+// ---------- palette ("before" is a quiet grey, "after" is the one accent) ----------
 const THEME = `
-:root{--surface:#ffffff;--t1:#191919;--t2:#666666;--grid:#ececec;--axis:#c9c9c9;--before:#f47230;--after:#257de0}
-@media (prefers-color-scheme:dark){:root:where(:not([data-theme="light"])){--surface:#191919;--t1:#efefef;--t2:#9c9c9c;--grid:#2c2c2c;--axis:#444444;--before:#e76624;--after:#338ced}}
-:root[data-theme="dark"]{--surface:#191919;--t1:#efefef;--t2:#9c9c9c;--grid:#2c2c2c;--axis:#444444;--before:#e76624;--after:#338ced}`;
+:root{--surface:#ffffff;--t1:#191919;--t2:#666666;--grid:#ececec;--axis:#c9c9c9;--before:#8a93a6;--after:#257de0}
+@media (prefers-color-scheme:dark){:root:where(:not([data-theme="light"])){--surface:#191919;--t1:#efefef;--t2:#9c9c9c;--grid:#2c2c2c;--axis:#444444;--before:#6f7789;--after:#338ced}}
+:root[data-theme="dark"]{--surface:#191919;--t1:#efefef;--t2:#9c9c9c;--grid:#2c2c2c;--axis:#444444;--before:#6f7789;--after:#338ced}`;
 const MARKS = `
 .bg{fill:var(--surface)} .t1{fill:var(--t1)} .t2{fill:var(--t2)}
 .grid{stroke:var(--grid);stroke-width:1} .axis{stroke:var(--axis);stroke-width:1}

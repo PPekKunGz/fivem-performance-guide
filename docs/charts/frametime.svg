@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 400" width="860" height="400" role="img" aria-labelledby="frametime-t frametime-d" font-size="12">
 <title id="frametime-t">Frame time (ms) ที่เปอร์เซ็นไทล์ต่าง ๆ</title><desc id="frametime-d">ต่ำกว่าดีกว่า · 16.7 ms = 60 FPS, 8.3 ms = 120 FPS, 5.0 ms = 200 FPS</desc>
 <style>
-:root{--surface:#ffffff;--t1:#191919;--t2:#666666;--grid:#ececec;--axis:#c9c9c9;--before:#f47230;--after:#257de0}
-@media (prefers-color-scheme:dark){:root:where(:not([data-theme="light"])){--surface:#191919;--t1:#efefef;--t2:#9c9c9c;--grid:#2c2c2c;--axis:#444444;--before:#e76624;--after:#338ced}}
-:root[data-theme="dark"]{--surface:#191919;--t1:#efefef;--t2:#9c9c9c;--grid:#2c2c2c;--axis:#444444;--before:#e76624;--after:#338ced}
+:root{--surface:#ffffff;--t1:#191919;--t2:#666666;--grid:#ececec;--axis:#c9c9c9;--before:#8a93a6;--after:#257de0}
+@media (prefers-color-scheme:dark){:root:where(:not([data-theme="light"])){--surface:#191919;--t1:#efefef;--t2:#9c9c9c;--grid:#2c2c2c;--axis:#444444;--before:#6f7789;--after:#338ced}}
+:root[data-theme="dark"]{--surface:#191919;--t1:#efefef;--t2:#9c9c9c;--grid:#2c2c2c;--axis:#444444;--before:#6f7789;--after:#338ced}
 .bg{fill:var(--surface)} .t1{fill:var(--t1)} .t2{fill:var(--t2)}
 .grid{stroke:var(--grid);stroke-width:1} .axis{stroke:var(--axis);stroke-width:1}
 .fb{fill:var(--before)} .fa{fill:var(--after)} .sb{stroke:var(--before)} .sa{stroke:var(--after)}

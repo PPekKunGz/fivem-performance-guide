@@ -11,6 +11,9 @@ module.exports = function build({ D, A, B, C, CHARTS, esc, num }) {
   const lowMin = (arr) => [Math.min(...arr), Math.max(...arr)].map(v => num(v, 0));
   const aLow = lowMin(A.minutes.slice(1).map(m => m.low1)), cLow = lowMin(C.minutes.slice(1).map(m => m.low1));
   const hw = D.hwC_stats;
+  // docs/index.html is also served by GitHub Pages, where relative links to the markdown files break: link the repo directly
+  const GH = 'https://github.com/PPekKunGz/fivem-performance-guide';
+  const blob = p => `${GH}/blob/main/${p}`;
 
   // ---- tiny icon set (lucide paths, 16px, stroke 1.5) ----
   const ICON = {
@@ -32,7 +35,10 @@ module.exports = function build({ D, A, B, C, CHARTS, esc, num }) {
   const read = items => `<ul class="space-y-3 text-[15px] leading-7 text-t2">${items.map(i => `<li class="flex gap-3"><span class="mt-[13px] h-px w-3 shrink-0 bg-t3"></span><span>${i}</span></li>`).join('')}</ul>`;
   const h2 = (kicker, title, lead) => `<div class="mb-10 max-w-2xl"><p class="readout mb-3">${esc(kicker)}</p><h2 class="text-[28px] font-medium leading-[1.3] md:text-[32px]">${esc(title)}</h2>${lead ? `<p class="mt-3 text-[17px] leading-8 text-t2">${lead}</p>` : ''}</div>`;
   const card = (inner, cls = '') => `<div class="min-w-0 rounded-2xl border border-line bg-card p-5 md:p-6 ${cls}">${inner}</div>`;
-  const tile = (label, from, to, unit, note) => `<div class="rounded-xl border border-line bg-card p-4 md:p-5"><p class="text-sm text-t3">${esc(label)}</p><p class="mt-2 flex items-baseline gap-2 font-mono text-[28px] font-medium leading-none tabular-nums"><span class="text-t3">${from}</span><span class="text-base font-normal text-t3">→</span><span>${to}</span><span class="text-sm font-normal text-t3">${esc(unit)}</span></p><p class="mt-3 text-[13px] text-t3">${note}</p></div>`;
+  // lead = the one number the page is about: bigger, and the only figure drawn in the accent colour
+  const tile = (label, from, to, unit, note, lead = false, wide = false) => `<div class="rounded-xl border bg-card p-4 md:p-5 ${lead ? 'col-span-2 border-accent/30 lg:col-span-1' : (wide ? 'col-span-2 border-line lg:col-span-1' : 'border-line')}"><p class="text-sm text-t3">${esc(label)}</p><p class="mt-2 flex flex-wrap items-baseline gap-x-2 gap-y-1 font-mono ${lead ? 'text-[44px]' : 'text-[24px] sm:text-[28px]'} font-medium leading-none tabular-nums"><span class="text-t3 ${lead ? 'text-[28px]' : ''}">${from}</span><span class="text-base font-normal text-t3">→</span><span class="${lead ? 'text-accent' : ''}">${to}</span><span class="text-sm font-normal text-t3">${esc(unit)}</span></p><p class="mt-3 text-[13px] text-t3">${note}</p></div>`;
+  // collapsible explanation: native <details>, closed by default
+  const more = (title, body) => `<details class="more"><summary><span>${esc(title)}</span></summary><div class="more-body">${body}</div></details>`;
 
   // ---- results tabs ----
   const TABS = [
@@ -70,7 +76,7 @@ module.exports = function build({ D, A, B, C, CHARTS, esc, num }) {
     ['5', 'อัป BIOS และเปิด XMP', 'อัปเป็นเวอร์ชันล่าสุด (microcode ใหม่) แล้วเปิด XMP ที่หลุดกลับมา', '5-อัป-bios'],
     ['6', 'ปรับ Power Limit', 'เริ่มที่ PL1 = 125 W ขยับทีละ 15–25 W และดูอุณหภูมิทุกครั้ง', '7-ปรับ-power-limit'],
   ];
-  const guideHtml = G.map(g => `<a href="GUIDE.md#${g[3]}" class="group flex flex-col rounded-2xl border border-line bg-card p-5 transition-colors duration-150 hover:bg-raised"><span class="font-mono text-xs text-t3">ขั้นที่ ${g[0]}</span><span class="mt-2 text-base font-medium">${esc(g[1])}</span><span class="mt-2 flex-1 text-[15px] leading-7 text-t2">${esc(g[2])}</span><span class="mt-4 inline-flex items-center gap-2 text-sm text-accent">ดูวิธีทำ ${icon('arrow')}</span></a>`).join('');
+  const guideHtml = G.map(g => `<a href="${blob('docs/GUIDE.md')}#${g[3]}" class="group flex flex-col rounded-2xl border border-line bg-card p-5 transition-colors duration-150 hover:bg-raised"><span class="font-mono text-xs text-t3">ขั้นที่ ${g[0]}</span><span class="mt-2 text-base font-medium">${esc(g[1])}</span><span class="mt-2 flex-1 text-[15px] leading-7 text-t2">${esc(g[2])}</span><span class="mt-4 inline-flex items-center gap-2 text-sm text-accent">ดูวิธีทำ ${icon('arrow')}</span></a>`).join('');
 
   // ---- specs ----
   const SPEC = [
@@ -87,7 +93,9 @@ module.exports = function build({ D, A, B, C, CHARTS, esc, num }) {
     ['กราฟิกในเกม', 'ต่ำเกือบทั้งหมด: ทุกคุณภาพ Normal, MSAA ปิด, FXAA เปิด, AF x16, ความหนาแน่นต่ำ'],
     ['เครื่องมือวัด', 'PresentMon 2.6.1 · HWiNFO 8.60 · nvidia-smi · Windows counters'],
   ];
-  const specHtml = SPEC.map(s => `<div class="grid gap-1 border-t border-line py-3 first:border-t-0 sm:grid-cols-[168px_1fr] sm:gap-6"><dt class="text-sm text-t3">${esc(s[0])}</dt><dd class="text-[15px] leading-7">${esc(s[1])}</dd></div>`).join('');
+  const specRow = s => `<div class="grid gap-1 border-t border-line py-3 first:border-t-0 sm:grid-cols-[168px_1fr] sm:gap-6"><dt class="text-sm text-t3">${esc(s[0])}</dt><dd class="text-[15px] leading-7">${esc(s[1])}</dd></div>`;
+  const specHtml = SPEC.slice(0, 4).map(specRow).join('');
+  const specMore = `<details class="more mt-3"><summary><span>ดูสเปคอีก ${SPEC.length - 4} รายการ</span></summary><div class="more-body"><dl>${SPEC.slice(4).map(specRow).join('')}</dl></div></details>`;
   const biosRows = [['เวอร์ชัน', '1.D0 (2024)', '1.J0 (2026-09-02)'], ['Microcode', '—', '0x137'], ['XMP', 'Profile 1', 'Profile 1 (ต้องเปิดใหม่หลังอัป)'], ['PL1 (Long Duration)', '65 W (Auto)', '125 W'], ['PL2 / Current Limit', '219 W / 279 A', '219 W / 279 A'], ['แรงดันไฟ', 'Auto', 'Auto (ไม่ได้แตะ)']];
   const biosHtml = `<table class="w-full text-sm"><thead><tr class="text-left text-t3"><th class="py-2 pr-4 font-normal">BIOS</th><th class="py-2 pr-4 font-normal">ก่อน</th><th class="py-2 font-normal">หลัง</th></tr></thead><tbody>${biosRows.map((r, i) => `<tr class="border-t border-line ${i === 3 ? 'font-medium' : ''}"><td class="py-2.5 pr-4 text-t2">${esc(r[0])}</td><td class="py-2.5 pr-4 font-mono text-[13px]">${esc(r[1])}</td><td class="py-2.5 font-mono text-[13px]">${esc(r[2])}</td></tr>`).join('')}</tbody></table>`;
 
@@ -148,11 +156,11 @@ module.exports = function build({ D, A, B, C, CHARTS, esc, num }) {
     </div>
   </div>
 
-  <div class="reveal mt-12 grid grid-cols-2 gap-3 lg:grid-cols-4" style="animation-delay:60ms">
-    ${tile('FPS เฉลี่ย', num(A.avgFps, 0), num(C.avgFps, 0), 'FPS', `${pct(A.avgFps, C.avgFps)} · สูงกว่าดี`)}
+  <div class="reveal mt-10 grid grid-cols-2 gap-3 lg:grid-cols-[1.5fr_1fr_1fr_1fr]" style="animation-delay:60ms">
+    ${tile('FPS เฉลี่ย', num(A.avgFps, 0), num(C.avgFps, 0), 'FPS', `${pct(A.avgFps, C.avgFps)} · สูงกว่าดี`, true)}
     ${tile('1% low', num(A.low1, 0), num(C.low1, 0), 'FPS', `${pct(A.low1, C.low1)} · สูงกว่าดี`)}
     ${tile('Frame time p99', num(A.p99, 1), num(C.p99, 1), 'ms', `${pct(A.p99, C.p99)} · ต่ำกว่าดี`)}
-    ${tile('ความเร็ว P-core', '3.5', num(hw.pClkMax.avg / 1000, 1), 'GHz', `ไฟ CPU 63 → ${num(hw.cpuPkgW.avg, 0)} W · ${num(hw.cpuPkgC.avg, 0)} °C เฉลี่ย`)}
+    ${tile('ความเร็ว P-core', '3.5', num(hw.pClkMax.avg / 1000, 1), 'GHz', `ไฟ CPU 63 → ${num(hw.cpuPkgW.avg, 0)} W · ${num(hw.cpuPkgC.avg, 0)} °C เฉลี่ย`, false, true)}
   </div>
 
   <div class="reveal mt-3" style="animation-delay:120ms">
@@ -167,6 +175,10 @@ module.exports = function build({ D, A, B, C, CHARTS, esc, num }) {
     ${h2('01 · ผล FPS และ frame time', 'เร็วขึ้นทั้งค่าเฉลี่ยและค่าที่แย่ที่สุด', `เลือกมุมมองด้านล่าง แต่ละแท็บมีคำอ่านผลและตารางข้อมูลของกราฟนั้น`)}
     <div role="tablist" aria-label="มุมมองผลวัด" class="-mx-1 flex gap-1 overflow-x-auto px-1 pb-1">${tabButtons}</div>
     ${tabPanels}
+    <div class="mt-8 max-w-3xl space-y-3">
+      ${more('1% low, 0.1% low และ frame time อ่านยังไง', `<p><strong>FPS เฉลี่ย</strong> = จำนวนเฟรม ÷ เวลารวม บอกความลื่นโดยรวม แต่ซ่อนเฟรมค้างสั้นๆ ไว้ได้</p><p><strong>1% low</strong> = 1000 ÷ ค่าเฉลี่ย frame time ของ 1% เฟรมที่ช้าที่สุด ยิ่งสูงยิ่งสะดุดน้อย บอกอาการกระตุกได้ดีกว่า FPS เฉลี่ย ส่วน <strong>0.1% low</strong> คิดแบบเดียวกันแต่ดูเฉพาะเฟรมที่แย่ที่สุด 1 ใน 1,000</p><p><strong>Frame time</strong> คือเวลาที่ใช้ต่อ 1 เฟรม (มิลลิวินาที) p50 คือค่ากลาง p99 คือระดับที่ 99% ของเฟรมเร็วกว่า · 16.7 ms = 60 FPS · 8.3 ms = 120 FPS · 5.0 ms = 200 FPS</p>`)}
+      ${more('วัดยังไง และเทียบกันได้แค่ไหน', `<p>เก็บทุกเฟรมด้วย PresentMon: ก่อนปรับ ${num(A.frames)} เฟรม (${num(A.durationMin, 0)} นาที) หลังปรับ ${num(C.frames)} เฟรม (${num(C.durationMin, 0)} นาที) ส่วนไฟ อุณหภูมิ และความเร็ว CPU เก็บด้วย HWiNFO</p><p>“ก่อน” กับ “หลัง” วัดคนละโซนและคนละช่วงเวลา จำนวนคนในเซิร์ฟไม่เท่ากัน ดูทิศทางได้ชัด แต่ไม่ควรยึด 96 → 180 FPS เป็นตัวเลขเป๊ะ <a href="#limits">อ่านข้อจำกัดทั้งหมด</a></p>`)}
+    </div>
   </div>
 </section>
 
@@ -174,9 +186,12 @@ module.exports = function build({ D, A, B, C, CHARTS, esc, num }) {
 <section id="bottleneck" class="border-t border-line">
   <div class="mx-auto max-w-6xl px-6 py-20 md:py-24">
     ${h2('02 · คอขวด', 'GPU ว่างรอ CPU ทั้งก่อนและหลังปรับ', 'ลดกราฟิกต่อไปจึงแทบไม่ช่วย สิ่งที่ช่วยคือทำให้ CPU เร็วขึ้น')}
-    <div class="grid gap-6 grid-cols-[minmax(0,1fr)] lg:grid-cols-[minmax(0,1fr)_300px]">
+    <div class="grid gap-6 grid-cols-[minmax(0,1fr)] lg:grid-cols-[300px_minmax(0,1fr)]">
       ${card(`<div class="mb-4 flex flex-wrap items-center justify-between gap-3"><h3 class="text-base font-medium">เวลาต่อเฟรมของ CPU และ GPU (ms)</h3>${legend}</div><div class="viz">${svg('bottleneck')}</div>${data('bottleneck')}`)}
-      <div class="lg:pt-2"><p class="readout mb-4">อ่านผล</p>${read([`CPU ใช้เวลา ${A.cpuBusyMs} ms ต่อเฟรมจากเฟรมทั้งหมด ${A.gpuTimeMs} ms เกือบเต็มเฟรม`, `GPU ทำงานจริงแค่ ${A.gpuBusyMs} ms ที่เหลือคือรอ CPU`, 'หลังปรับ CPU เหลือ ' + C.cpuBusyMs + ' ms GPU ยังรอเหมือนเดิม คอขวดยังเป็น CPU เธรดหลักของเกม', 'ไม่ใช่สคริปต์ของเซิร์ฟ: สคริปต์ฝั่งไคลเอนต์รวมกันใช้ ~0.9 ms ต่อเฟรม'])}</div>
+      <div class="lg:order-first lg:pt-2"><p class="readout mb-4">อ่านผล</p>${read([`CPU ใช้เวลา ${A.cpuBusyMs} ms ต่อเฟรมจากเฟรมทั้งหมด ${A.gpuTimeMs} ms เกือบเต็มเฟรม`, `GPU ทำงานจริงแค่ ${A.gpuBusyMs} ms ที่เหลือคือรอ CPU`, 'หลังปรับ CPU เหลือ ' + C.cpuBusyMs + ' ms GPU ยังรอเหมือนเดิม คอขวดยังเป็น CPU เธรดหลักของเกม', 'ไม่ใช่สคริปต์ของเซิร์ฟ: สคริปต์ฝั่งไคลเอนต์รวมกันใช้ ~0.9 ms ต่อเฟรม'])}</div>
+    </div>
+    <div class="mt-6 max-w-3xl space-y-3">
+      ${more('อ่านกราฟคอขวดยังไง', `<p>ในแต่ละเฟรม CPU ต้องเตรียมงานให้ GPU ก่อน แล้ว GPU ถึงวาดภาพ ถ้า GPU ใช้เวลาวาดน้อยกว่าเวลารวมต่อเฟรมมาก ส่วนที่เหลือคือ <strong>GPU ว่างรอ CPU</strong></p><p>แปลว่าเกมถูก CPU จำกัด ลดกราฟิกต่อไปจึงแทบไม่ช่วย สิ่งที่ช่วยคือทำให้ CPU ทำงานได้เร็วขึ้น เช่น ปลดเพดานไฟ</p>`)}
     </div>
   </div>
 </section>
@@ -192,6 +207,9 @@ module.exports = function build({ D, A, B, C, CHARTS, esc, num }) {
       ${card(`<div class="mb-4"><h3 class="text-base font-medium">CPU ตลอด 30 นาที</h3><p class="readout mt-1">เส้นประ = ค่าอ้างอิง · hover ดูค่ารายนาที</p></div><div class="viz">${svg('cpu-30min')}</div>${data('cpu-30min')}`)}
       <div class="lg:pt-2"><p class="readout mb-4">อ่านผล</p>${read(['อุณหภูมินิ่ง ไม่ไต่ขึ้นเรื่อย ๆ แปลว่าซิงค์ระบายความร้อนรับ 125 W ได้ ไม่มี thermal throttle', 'ไฟ CPU ติดเพดาน PL1 พอดี (เฉลี่ย 125.0 W) ยังเหลือที่ว่างด้านความร้อนอีก ~10 °C แต่ไม่ได้ทดสอบ PL1 ที่สูงกว่านี้', 'ล็อก P-core ลดช่วงที่คอร์หลักตัน ≥ 90% จาก 3.5% เหลือ 1.9% ของเวลา (วัดฝั่ง CPU)'])}</div>
     </div>
+    <div class="mt-6 max-w-3xl space-y-3">
+      ${more('PL1 คืออะไร ทำไม 65 W ถึงทำให้ช้า', `<p><strong>PL1 (Long Duration Power Limit)</strong> คือเพดานไฟที่ CPU ใช้ได้ต่อเนื่อง CPU รุ่น F ถูกตั้งเริ่มต้นไว้ 65 W พอเล่นต่อเนื่องเกิน 28 วินาที CPU ถูกกดความเร็วลงเหลือราว 3.5 GHz ทั้งที่ FiveM ต้องการความเร็วต่อคอร์สูง</p><p>เครื่องนี้ตั้ง PL1 เป็น 125 W ความเร็ว P-core ขึ้นเป็นราว ${num(hw.pClkMax.avg / 1000, 1)} GHz อุณหภูมิเฉลี่ย ${num(hw.cpuPkgC.avg, 0)} °C</p><p><strong>ก่อนทำตาม:</strong> อัป BIOS ให้มี microcode ล่าสุด ขยับทีละ 15–25 W และห้ามแตะแรงดันไฟ ย้อนกลับได้โดยตั้ง PL1 เป็น Auto</p>`)}
+    </div>
   </div>
 </section>
 
@@ -199,9 +217,12 @@ module.exports = function build({ D, A, B, C, CHARTS, esc, num }) {
 <section id="vram" class="border-t border-line">
   <div class="mx-auto max-w-6xl px-6 py-20 md:py-24">
     ${h2('04 · VRAM', 'จากเกือบเต็มเหลือที่ว่างพอ', 'ตัวเลขเป็นของทั้งการ์ด รวมโปรแกรมอื่นที่ใช้ VRAM ด้วย')}
-    <div class="grid gap-6 grid-cols-[minmax(0,1fr)] lg:grid-cols-[minmax(0,1fr)_300px]">
+    <div class="grid gap-6 grid-cols-[minmax(0,1fr)] lg:grid-cols-[300px_minmax(0,1fr)]">
       ${card(`<div class="mb-4"><h3 class="text-base font-medium">VRAM ที่ใช้ทั้งการ์ด (GB)</h3><p class="readout mt-1">การ์ด 8 GB · เส้นประ = VRAM ทั้งหมด 7.96 GB</p></div><div class="viz">${svg('vram')}</div>${data('vram')}`)}
-      <div class="lg:pt-2"><p class="readout mb-4">อ่านผล</p>${read(['ตอนเริ่มเหลือที่ว่างแค่ ~1 GB เสี่ยงล้นไปใช้ RAM ซึ่งทำให้ค้างเป็นจุด ๆ ตอนเข้าโซนหนาแน่น', 'หลังเปลี่ยน Texture เป็น Normal และเอา RadiantGI ออก เหลือเฉลี่ย ~5.6–6.0 GB', 'ไม่ได้ทดสอบแยกว่า Texture หรือ ReShade ช่วยมากกว่ากัน'])}</div>
+      <div class="lg:order-first lg:pt-2"><p class="readout mb-4">อ่านผล</p>${read(['ตอนเริ่มเหลือที่ว่างแค่ ~1 GB เสี่ยงล้นไปใช้ RAM ซึ่งทำให้ค้างเป็นจุด ๆ ตอนเข้าโซนหนาแน่น', 'หลังเปลี่ยน Texture เป็น Normal และเอา RadiantGI ออก เหลือเฉลี่ย ~5.6–6.0 GB', 'ไม่ได้ทดสอบแยกว่า Texture หรือ ReShade ช่วยมากกว่ากัน'])}</div>
+    </div>
+    <div class="mt-6 max-w-3xl space-y-3">
+      ${more('ทำไมเหลือที่ว่างน้อยถึงเสี่ยง', `<p>เมื่อ VRAM เต็ม ข้อมูลภาพบางส่วนต้องล้นไปไว้ใน RAM ของเครื่อง ซึ่งช้ากว่ามาก เกมจึงค้างเป็นจุดๆ ตอนเข้าโซนที่มีของเยอะ</p><p>ตัวเลขในกราฟเป็นของทั้งการ์ด รวมโปรแกรมอื่นที่ใช้ VRAM ด้วย ไม่ใช่เฉพาะ FiveM</p>`)}
     </div>
   </div>
 </section>
@@ -219,9 +240,9 @@ module.exports = function build({ D, A, B, C, CHARTS, esc, num }) {
   <div class="mx-auto max-w-6xl px-6 py-20 md:py-24">
     ${h2('06 · ทำตามเอง', 'วัด → วินิจฉัย → ปรับ → วัดซ้ำ', 'หกขั้นจากคู่มือฉบับเต็ม มีคำสั่งและค่าที่ใช้จริงครบ อย่าปรับหลายอย่างโดยไม่วัด จะไม่รู้ว่าอะไรช่วย')}
     <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">${guideHtml}</div>
-    <div class="mt-6 flex gap-3 rounded-2xl border border-line bg-card p-5"><span class="mt-1 text-before">${icon('alert')}</span><div><p class="text-[15px] font-medium leading-7">ก่อนเพิ่ม power limit</p><p class="text-[15px] leading-7 text-t2">อัป BIOS ให้มี microcode ล่าสุดก่อน (CPU Intel รุ่น 13/14 เคยมีปัญหาแรงดันไฟ) ขยับทีละ 15–25 W ห้ามแตะแรงดันไฟ และดูว่า CPU Package ไม่เกิน ~85–90 °C กับ VRM ไม่เกิน ~90 °C ย้อนกลับได้โดยตั้ง PL1 เป็น Auto</p></div></div>
-    <div class="mt-3 flex gap-3 rounded-2xl border border-line bg-card p-5"><span class="mt-1 text-before">${icon('alert')}</span><div><p class="text-[15px] font-medium leading-7">อย่าลบ server cache ของ FiveM เพื่อหวังให้ FPS ขึ้น</p><p class="text-[15px] leading-7 text-t2">ไม่ได้ช่วย และเซิร์ฟนี้ต้องโหลดใหม่ ~12 GB ที่ ~5–7 Mbps (เซิร์ฟจำกัดความเร็ว ทั้งที่เน็ตบ้าน 530 Mbps) ใช้เวลาเป็นชั่วโมง</p></div></div>
-    <p class="mt-6 text-sm text-t3">สคริปต์ล็อก P-core เป็นเวอร์ชันทดลอง ฮาร์ดโค้ดสำหรับ i7-14700F ดู <a class="text-accent underline underline-offset-4" href="../tools/pcore-lock/README.md">tools/pcore-lock</a></p>
+    <div class="mt-6 flex gap-3 rounded-2xl border border-line bg-card p-5"><span class="mt-1 text-warn">${icon('alert')}</span><div><p class="text-[15px] font-medium leading-7">ก่อนเพิ่ม power limit</p><p class="text-[15px] leading-7 text-t2">อัป BIOS ให้มี microcode ล่าสุดก่อน (CPU Intel รุ่น 13/14 เคยมีปัญหาแรงดันไฟ) ขยับทีละ 15–25 W ห้ามแตะแรงดันไฟ และดูว่า CPU Package ไม่เกิน ~85–90 °C กับ VRM ไม่เกิน ~90 °C ย้อนกลับได้โดยตั้ง PL1 เป็น Auto</p></div></div>
+    <div class="mt-3 flex gap-3 rounded-2xl border border-line bg-card p-5"><span class="mt-1 text-warn">${icon('alert')}</span><div><p class="text-[15px] font-medium leading-7">อย่าลบ server cache ของ FiveM เพื่อหวังให้ FPS ขึ้น</p><p class="text-[15px] leading-7 text-t2">ไม่ได้ช่วย และเซิร์ฟนี้ต้องโหลดใหม่ ~12 GB ที่ ~5–7 Mbps (เซิร์ฟจำกัดความเร็ว ทั้งที่เน็ตบ้าน 530 Mbps) ใช้เวลาเป็นชั่วโมง</p></div></div>
+    <p class="mt-6 text-sm text-t3">อยากให้ล็อก P-core ให้อัตโนมัติ? <a class="text-accent underline underline-offset-4" href="${blob('tools/pcore-lock/README.md')}">PCoreLock</a> ตรวจ P-core ให้เองทุกครั้งที่เปิดเกม ไฟล์เดียว ไม่ต้องติดตั้ง ทดสอบบน i7-14700F เครื่องเดียว</p>
   </div>
 </section>
 
@@ -230,7 +251,7 @@ module.exports = function build({ D, A, B, C, CHARTS, esc, num }) {
   <div class="mx-auto max-w-6xl px-6 py-20 md:py-24">
     ${h2('07 · เครื่องที่ใช้ทดสอบ', 'สเปค ไดรเวอร์ และ BIOS ก่อน/หลัง')}
     <div class="grid gap-6 grid-cols-[minmax(0,1fr)] lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
-      ${card(`<dl>${specHtml}</dl>`)}
+      ${card(`<dl>${specHtml}</dl>${specMore}`)}
       <div class="space-y-6">
         ${card(biosHtml)}
         <div class="grid grid-cols-2 gap-3">
@@ -254,7 +275,7 @@ module.exports = function build({ D, A, B, C, CHARTS, esc, num }) {
 <footer class="border-t border-line bg-deep/40">
   <div class="mx-auto flex max-w-6xl flex-col gap-6 px-6 py-10 md:flex-row md:items-center md:justify-between">
     <div class="text-sm leading-6 text-t3"><p class="text-t2">FiveM Performance Guide</p><p>บันทึกการทดลองส่วนตัว ไม่ใช่คำแนะนำรับประกันผล ทำตามด้วยความเสี่ยงของตัวเอง</p></div>
-    <nav class="flex flex-wrap gap-x-6 gap-y-2 text-sm" aria-label="เอกสาร"><a class="inline-flex items-center gap-1 text-t2 hover:text-t1" href="../README.md">README</a><a class="inline-flex items-center gap-1 text-t2 hover:text-t1" href="../BENCHMARK.md">BENCHMARK.md</a><a class="inline-flex items-center gap-1 text-t2 hover:text-t1" href="GUIDE.md">คู่มือ</a><a class="inline-flex items-center gap-1 text-t2 hover:text-t1" href="../data/benchmark.json">ข้อมูล JSON</a><a class="text-t2 hover:text-t1" href="#top-of-page" id="to-top">ขึ้นบนสุด</a></nav>
+    <nav class="flex flex-wrap gap-x-6 gap-y-2 text-sm" aria-label="เอกสาร">${[['README', 'README.md'], ['BENCHMARK.md', 'BENCHMARK.md'], ['คู่มือ', 'docs/GUIDE.md'], ['ข้อมูล JSON', 'data/benchmark.json']].map(l => `<a class="inline-flex items-center gap-1.5 text-t2 transition-colors duration-150 hover:text-t1" href="${blob(l[1])}" target="_blank" rel="noopener">${l[0]}${icon('ext', 'size-3.5 text-t3')}</a>`).join('')}<a class="text-t2 hover:text-t1" href="#top-of-page" id="to-top">ขึ้นบนสุด</a></nav>
   </div>
 </footer>
 

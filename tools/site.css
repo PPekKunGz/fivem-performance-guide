@@ -17,19 +17,20 @@
   --color-t3: var(--t3);
   --color-accent: var(--accent);
   --color-before: var(--before);
+  --color-warn: var(--warn);
   --color-after: var(--after);
   --color-good: var(--good);
   --color-bad: var(--bad);
   --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* Palette: "ink" ramp (night / instruments). One accent = the "after" blue, orange = "before". Both validated for CVD. */
+/* Palette: "ink" ramp (night / instruments). One accent = the "after" blue; "before" is a quiet grey so only the new result carries colour. Orange is kept for warnings only. */
 :root {
   color-scheme: dark;
   --page: #0b0d14; --deep: #07080d; --card: #11141c; --raised: #1a1e28;
   --t1: #eef0f5; --t2: #a3a9b8; --t3: #7a8296;
   --line: rgb(238 240 245 / 0.09);
-  --accent: #338ced; --before: #e76624; --after: #338ced;
+  --accent: #338ced; --before: #6f7789; --after: #338ced; --warn: #e76624;
   --good: #4cc38a; --bad: #e5484d;
   --surface: var(--card); --grid: #232834; --axis: #3a4152;
 }
@@ -38,7 +39,7 @@
   --page: #f5f7fa; --deep: #eceff4; --card: #ffffff; --raised: #eceff4;
   --t1: #111827; --t2: #4b5565; --t3: #6b7487;
   --line: rgb(17 24 39 / 0.1);
-  --accent: #1b64be; --before: #f47230; --after: #257de0;
+  --accent: #1b64be; --before: #8a93a6; --after: #257de0; --warn: #d4530f;
   --good: #16a34a; --bad: #dc2626;
   --surface: var(--card); --grid: #ececec; --axis: #c9c9c9;
 }
@@ -73,6 +74,21 @@
   .readout { font-family: var(--font-mono); font-size: 12px; line-height: 16px; color: var(--t3); letter-spacing: 0.01em; }
   .dot-before { background: var(--before); } .dot-after { background: var(--after); }
   .reveal { animation: rise 420ms var(--ease-out-soft) both; }
+
+  /* collapsible "read more" blocks (native <details>, works without JS) */
+  .more { border: 1px solid var(--line); border-radius: 12px; background: var(--card); }
+  .more > summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 16px; font-size: 15px; line-height: 28px; color: var(--t2); border-radius: 12px; transition: color 150ms, background-color 150ms; }
+  .more > summary::-webkit-details-marker { display: none; }
+  .more > summary:hover { color: var(--t1); background: var(--raised); }
+  .more > summary::after { content: ""; flex: none; width: 8px; height: 8px; border-right: 1.5px solid var(--t3); border-bottom: 1.5px solid var(--t3); transform: rotate(45deg) translateY(-2px); transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1); }
+  .more[open] > summary { color: var(--t1); border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+  .more[open] > summary::after { transform: rotate(-135deg) translateY(-2px); }
+  .more-body { padding: 4px 16px 16px; font-size: 15px; line-height: 28px; color: var(--t2); }
+  .more-body > * + * { margin-top: 12px; }
+  .more-body strong { font-weight: 500; color: var(--t1); }
+  .more-body a { color: var(--accent); text-decoration: underline; text-underline-offset: 4px; }
+  .more[open] .more-body { animation: rise 240ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+  @media (prefers-reduced-motion: reduce) { .more[open] .more-body { animation: none; } .more > summary::after { transition: none; } }
   @keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
   @media (prefers-reduced-motion: reduce) { .reveal { animation: none; } }
 }
