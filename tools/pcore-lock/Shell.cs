@@ -255,7 +255,7 @@ namespace PCoreLock
             {
                 string[] a = Environment.GetCommandLineArgs();
                 int i = Array.IndexOf(a, "--page");
-                if (i >= 0 && i + 1 < a.Length) { string pg = a[i + 1]; w.Loaded += delegate { w.Dispatcher.BeginInvoke(DispatcherPriority.ApplicationIdle, (Action)delegate { if (pg == "home-bottom") { Go("home"); ((ScrollViewer)pages["home"]).ScrollToEnd(); } else Go(pg); });  if (Array.IndexOf(a, "--menu") >= 0) w.Dispatcher.BeginInvoke(DispatcherPriority.ApplicationIdle, (Action)delegate { if (pg == "home") OpenReShadeMenu(); }); if (Array.IndexOf(a, "--servers") >= 0) w.Dispatcher.BeginInvoke(DispatcherPriority.ApplicationIdle, (Action)delegate { OpenServers(); }); }; }
+                if (i >= 0 && i + 1 < a.Length) { string pg = a[i + 1]; w.Loaded += delegate { w.Dispatcher.BeginInvoke(DispatcherPriority.ApplicationIdle, (Action)delegate { if (pg == "home-bottom") { Go("home"); ((ScrollViewer)pages["home"]).ScrollToEnd(); } else Go(pg); });  if (Array.IndexOf(a, "--menu") >= 0) w.Dispatcher.BeginInvoke(DispatcherPriority.ApplicationIdle, (Action)delegate { if (pg == "home") OpenReShadeMenu(); }); if (Array.IndexOf(a, "--ram") >= 0) w.Dispatcher.BeginInvoke(DispatcherPriority.ApplicationIdle, (Action)delegate { AskClearRam(); }); if (Array.IndexOf(a, "--servers") >= 0) w.Dispatcher.BeginInvoke(DispatcherPriority.ApplicationIdle, (Action)delegate { OpenServers(); }); }; }
             }
             ThreadPool.QueueUserWorkItem(delegate { string n = ReadGpuName(); try { w.Dispatcher.BeginInvoke((Action)delegate { gpuName = n; RefreshSidebar(); }); } catch { } });
         }
@@ -1316,7 +1316,7 @@ namespace PCoreLock
             Border box = new Border(); box.Background = Br("Pop"); box.BorderBrush = Br("Line2"); box.BorderThickness = new Thickness(1); box.CornerRadius = new CornerRadius(14);
             box.Padding = new Thickness(22, 20, 22, 20); box.Width = width; box.HorizontalAlignment = HorizontalAlignment.Center; box.VerticalAlignment = VerticalAlignment.Center;
             box.Effect = new System.Windows.Media.Effects.DropShadowEffect { BlurRadius = 40, ShadowDepth = 12, Opacity = 0.55, Color = Colors.Black };
-            ScrollViewer sv = new ScrollViewer(); sv.Style = St("Scroll"); sv.MaxHeight = 560; sv.Content = content;
+            ScrollViewer sv = new ScrollViewer(); sv.Style = St("Scroll"); sv.MaxHeight = 612; sv.Content = content;
             box.Child = sv;
             overlay.Children.Add(box);
             overlay.Visibility = Visibility.Visible;
@@ -1354,14 +1354,17 @@ namespace PCoreLock
 
         void AskClearRam()
         {
-            if (app.QueryState().Running) { Toast("ปิดเกมก่อน เคลียร์แรมได้เฉพาะก่อนเล่น"); return; }
             if (RamCleaner.Busy) { Toast("กำลังเคลียร์แรมอยู่"); return; }
+            // the explanation can always be read; only the button that starts the clean-up waits for the game to be closed
+            bool gameOn = app.QueryState().Running;
             CheckBox agree = new CheckBox(); agree.Style = St("Check"); agree.Content = Wrap("ฉันอ่านแล้ว และยินยอมให้เปิด UAC เพื่อเคลียร์แรมครั้งนี้", 13, "T1");
             Button go = Btn("ยินยอมและเปิด UAC", "BtnPriSm", delegate { CloseModal(); app.ClearRam(); Toast("ถ้าหน้าต่าง UAC ขึ้นมา ให้กด Yes"); });
             go.IsEnabled = false;
-            agree.Checked += delegate { go.IsEnabled = true; }; agree.Unchecked += delegate { go.IsEnabled = false; };
+            agree.Checked += delegate { go.IsEnabled = !gameOn; }; agree.Unchecked += delegate { go.IsEnabled = false; };
             Border ab = Box(agree); ab.Margin = new Thickness(0, 18, 0, 0);
-            StackPanel s = V(ModalHead(IcoShield, "Warn", "ขออนุญาตเคลียร์แรม"),
+            Border gameWarn = gameOn ? WarnBox("เกมเปิดอยู่ตอนนี้ จึงยังกดเคลียร์ไม่ได้ ปิดเกมก่อน (เคลียร์แรมทำได้เฉพาะก่อนเล่น) แล้วเปิดหน้านี้ใหม่") : null;
+            if (gameWarn != null) gameWarn.Margin = new Thickness(0, 16, 0, 0);
+            StackPanel s = V(ModalHead(IcoShield, "Warn", "ขออนุญาตเคลียร์แรม"), gameWarn,
                 Bullets("ใช้ทำอะไร", new string[] { "คืนแรมที่ Windows จองไว้ (standby) และบีบแรมของโปรแกรมเบื้องหลังก่อนเข้าเกม" }, "•", "T3"),
                 Bullets("กดยินยอมแล้วจะเกิดอะไร", new string[] { "Windows ขึ้นหน้า UAC ให้คุณกด \"ใช่\" (ถามทุกครั้งที่กด)", "ตัวช่วยเล็กๆ (ไฟล์เดียวกันนี้) รันด้วยสิทธิ์แอดมินไม่กี่วินาทีแล้วปิดตัวเอง", "แอปแสดงผลว่าได้แรมว่างคืนมาเท่าไหร่" }, "✓", "Good"),
                 Bullets("สิ่งที่ไม่ทำ", new string[] { "ไม่ปิดโปรแกรมของคุณ ไม่ลบไฟล์", "ไม่แตะเกม FiveM", "ตัวแอปหลักยังรันแบบผู้ใช้ปกติ ไม่ได้เป็นแอดมิน" }, "✕", "T3"),

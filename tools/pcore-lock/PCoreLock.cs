@@ -45,14 +45,14 @@ using Microsoft.Win32;
 [assembly: AssemblyProduct("FiveM Performance Guide")]
 [assembly: AssemblyCompany("PPekKunGzDev")]
 [assembly: AssemblyCopyright("dev @PPekKunGzDev")]
-[assembly: AssemblyVersion("0.4.0.0")]
-[assembly: AssemblyFileVersion("0.4.0.0")]
+[assembly: AssemblyVersion("0.4.1.0")]
+[assembly: AssemblyFileVersion("0.4.1.0")]
 
 namespace PCoreLock
 {
     static class Program
     {
-        public const string Version = "0.4.0";
+        public const string Version = "0.4.1";
         public const string DefaultPattern = @"^FiveM(_b\d+)?_GTAProcess$";
         public static bool Dev;                    // --dev: separate instance, settings and log, for testing
         public static Version PretendVersion;      // --pretend-version: act as if this version were running
